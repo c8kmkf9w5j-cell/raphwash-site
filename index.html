@@ -220,7 +220,6 @@
   .svc-grid{display:grid;gap:16px;grid-template-columns:1fr;}
   @media (min-width:640px){ .svc-grid{grid-template-columns:repeat(2,1fr);} }
   @media (min-width:980px){ .svc-grid{grid-template-columns:repeat(3,1fr);} }
-  @media (min-width:640px){ .process .svc-grid{grid-template-columns:repeat(2,1fr);max-width:640px;margin-inline:auto;} }
   .svc{
     background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;
     display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:3px;align-items:start;
@@ -231,10 +230,6 @@
   .svc svg{width:18px;height:18px;color:var(--blue);}
   .svc h3{grid-column:2;font-size:15px;font-weight:800;font-family:var(--sans);align-self:center;}
   .svc p{grid-column:2;font-size:13px;}
-
-  /* process */
-  .process{border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-  .step-num{grid-row:1 / span 2;width:36px;height:36px;border-radius:10px;background:var(--grad-soft);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow-chip);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:15px;color:var(--gold);flex:none;}
 
   /* pricing */
   .plans{display:grid;gap:22px;grid-template-columns:1fr;}
@@ -734,22 +729,6 @@
         <h3>Transparence des tarifs</h3>
         <p>Un devis clair avant intervention, sans supplément surprise à l'arrivée.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="process" id="processus">
-  <div class="wrap">
-    <div class="head" data-reveal>
-      <p class="eyebrow">Déroulement</p>
-      <h2>Une intervention en quatre temps</h2>
-      <p>De l'aspiration à la finition, chaque étape est pensée pour redonner à votre habitacle son aspect d'origine.</p>
-    </div>
-    <div class="svc-grid" data-reveal>
-      <div class="svc"><div class="step-num">01</div><h3>Diagnostic</h3><p>État des lieux de l'habitacle et des matières à votre arrivée prévue.</p></div>
-      <div class="svc"><div class="step-num">02</div><h3>Préparation</h3><p>Aspiration complète : sièges, moquette, coffre, coffres de rangement.</p></div>
-      <div class="svc"><div class="step-num">03</div><h3>Traitement</h3><p>Shampouinage, cuir ou plastiques selon la formule et l'état des surfaces.</p></div>
-      <div class="svc"><div class="step-num">04</div><h3>Contrôle</h3><p>Désodorisation, séchage et vérification finale avant restitution.</p></div>
     </div>
   </div>
 </section>
