@@ -83,22 +83,34 @@
   }
   section[id], [id="contact"]{ scroll-margin-top:100px; }
   @media (min-width:1240px){ section[id], [id="contact"]{ scroll-margin-top:160px; } }
-  .nav{display:flex;align-items:center;justify-content:space-between;padding-block:10px;gap:10px;transition:padding-block .25s var(--ease-lift);}
-  @media (min-width:1240px){ .nav{gap:14px;} }
-  header.scrolled .nav{padding-block:6px;}
-  .brand{display:flex;align-items:center;flex:none;}
-  .brand img{height:36px;width:auto;display:block;mix-blend-mode:screen;}
-  @media (min-width:520px){ .brand img{height:40px;} }
+  .nav{display:flex;align-items:center;padding-block:8px;gap:10px;transition:padding-block .25s var(--ease-lift);}
+  @media (min-width:1240px){ .nav{gap:20px;} }
+  header.scrolled .nav{padding-block:5px;}
+  .brand{display:flex;align-items:center;flex:none;margin-right:auto;}
+  .brand img{height:44px;width:auto;display:block;mix-blend-mode:screen;}
+  @media (min-width:520px){ .brand img{height:50px;} }
   .nav-links{display:none;gap:14px;list-style:none;margin:0;padding:0;font-size:13.5px;font-weight:600;flex-wrap:wrap;}
   @media (min-width:1240px){ .nav-links{display:flex;} }
   .nav-links a{text-decoration:none;color:var(--text-muted);transition:color .15s;}
   .nav-links a:hover{color:var(--text);}
   .nav-cta{display:inline-flex;white-space:nowrap;padding:6px 10px;font-size:10.5px;flex:none;}
+  @media (max-width:759px){ .nav-cta{display:none!important;} }
   @media (min-width:520px) and (max-width:1239px){ .nav{display:grid;grid-template-columns:auto 1fr auto;} .nav-cta{justify-self:center;padding:11px 22px;font-size:14px;} }
   @media (min-width:1240px){ .nav-cta{padding:9px 16px;font-size:12.5px;} }
-  .nav-cta-short{display:inline;}
-  .nav-cta-full{display:none;}
-  @media (min-width:1240px){ .nav-cta-short{display:none;} .nav-cta-full{display:inline;} }
+
+  /* mobile dock */
+  .dock{display:none;}
+  @media (max-width:759px){
+    body{padding-bottom:84px;}
+    .dock{
+      display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;
+      padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));
+      background:rgba(34,37,38,.92);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);
+      border-top:1px solid var(--border);
+    }
+    .dock .btn{flex:1;}
+    .dock .btn svg{width:16px;height:16px;flex:none;}
+  }
 
   .nav-toggle{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer;flex:none;}
   .nav-toggle svg{width:20px;height:20px;}
@@ -573,7 +585,7 @@
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <a href="tel:+33608228136" class="nav-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>06 08 22 81 36</span></a>
-    <a href="#tarifs" class="btn btn-grad small nav-cta"><span class="nav-cta-short">Voir les tarifs</span><span class="nav-cta-full">Voir les tarifs et réserver</span></a>
+    <a href="#reservation" class="btn btn-grad small nav-cta">R&eacute;server &rarr;</a>
     <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -587,9 +599,14 @@
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <a href="tel:+33608228136" class="mobile-menu-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>06 08 22 81 36</span></a>
-    <a href="#tarifs" class="btn btn-grad">Voir les tarifs et réserver</a>
+    <a href="#reservation" class="btn btn-grad">R&eacute;server &rarr;</a>
   </div>
 </header>
+
+<div class="dock">
+  <a href="tel:+33608228136" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Appeler</a>
+  <a href="#reservation" class="btn btn-grad">R&eacute;server</a>
+</div>
 
 <section class="hero" id="hero">
   <div class="wrap">
