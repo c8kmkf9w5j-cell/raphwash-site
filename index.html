@@ -150,6 +150,7 @@
   .btn-grad.small, .btn-ghost.small{padding:11px 20px;font-size:13.5px;}
   .btn-ghost{border-color:var(--border);color:var(--text);background:transparent;}
   .btn-ghost:hover{border-color:var(--blue);background:rgba(92,192,236,.08);transform:translateY(-1px);}
+  .plan .btn-ghost:hover{color:var(--blue);}
   .btn-text{color:var(--text-muted);text-decoration:none;font-weight:700;font-size:14.5px;display:inline-flex;gap:7px;align-items:center;padding:15px 4px;}
   .btn-text:hover{color:var(--text);}
 
@@ -302,26 +303,18 @@
   .plan-badge.badge-gold{background:var(--grad-gold);color:#061520;box-shadow:var(--glow-gold), inset 0 1px 0 rgba(255,255,255,.45);}
   .plan-name{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.1;}
   .plan-sub{font-size:15px;color:var(--text-muted);margin-top:6px;}
-  .plan-price{font-family:var(--display);font-weight:600;letter-spacing:-.02em;font-size:40px;color:var(--blue);align-self:flex-start;}
+  .plan-price{font-family:var(--display);font-weight:600;letter-spacing:-.02em;font-size:40px;color:var(--text);align-self:flex-start;}
   .plan.featured .plan-price{color:var(--gold);}
   .plan-price .price-unit{font-family:var(--sans);font-size:14px;color:var(--text-muted);font-weight:400;text-transform:none;text-shadow:none;}
-  .plan-included-wrap{background:rgba(63,174,114,.12);border:1px solid rgba(63,174,114,.4);border-radius:999px;transition:border-radius .2s ease;}
-  .plan-included-wrap.open{border-radius:14px;}
-  .plan-included{display:flex;align-items:center;gap:8px;background:none;border:none;color:#7fd9a4;padding:7px 13px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;width:100%;text-align:left;border-radius:inherit;}
-  .plan-included:hover{background:rgba(63,174,114,.15);}
-  .plan-included svg{width:16px;height:16px;flex:none;color:#4ec685;}
+  .plan-included{display:flex;align-items:center;gap:8px;margin:0;color:var(--text);font-size:14px;font-weight:600;}
+  .plan-included svg{width:16px;height:16px;flex:none;color:var(--blue);}
   .plan-included-check{flex:none;}
   .plan-included-label{flex:1;}
-  .plan-included-chevron{width:14px;height:14px;flex:none;transition:transform .25s ease;}
-  .plan-included[aria-expanded="true"] .plan-included-chevron{transform:rotate(180deg);}
-  .plan-included-list{list-style:none;margin:0;padding:0 13px 10px;display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(63,174,114,.25);padding-top:8px;}
-  .plan-included-list[hidden]{display:none;}
-  .plan-included-list li{display:flex;gap:9px;font-size:12.5px;color:var(--text-muted);align-items:center;}
-  .plan-included-list li svg{width:15px;height:15px;flex:none;color:#4ec685;}
   .plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;}
   .plan li{display:flex;gap:10px;font-size:13.5px;color:var(--text-muted);align-items:center;}
-  .plan li svg{width:17px;height:17px;flex:none;color:var(--blue);}
-  .plan-plus{font-family:var(--sans);font-weight:800;font-size:14px;line-height:1;color:#7fd9a4;flex:none;align-self:center;}
+  .plan li svg{width:17px;height:17px;flex:none;color:#9a9fa5;}
+  .plan-dur{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text-muted);}
+  .plan-dur svg{width:15px;height:15px;color:var(--blue);flex:none;}
   .plan-note{font-size:12.5px;color:var(--text-muted);font-style:italic;}
 
   .club-savings{background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;}
@@ -478,8 +471,7 @@
   .formule-features{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
   @media (min-width:760px){ .formule-features{flex:1 1 auto;} .formule-title{min-height:78px;} }
   .formule-features li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text-muted);}
-  .formule-features li svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--blue);}
-  .formule-features li .plan-plus{align-self:flex-start;margin-top:2px;}
+  .formule-features li svg{width:16px;height:16px;flex:none;margin-top:2px;color:#9a9fa5;}
   .formule-included-spacer{display:none;visibility:hidden;}
   @media (min-width:760px){ .formule-included-spacer{display:block;} }
 
@@ -492,10 +484,6 @@
 
   .formule-price .price-unit{font-family:var(--sans);font-size:14px;color:var(--text-muted);font-weight:400;text-transform:none;text-shadow:none;}
   .formule-card .plan-included-wrap{align-self:flex-start;max-width:100%;}
-  @media (min-width:760px){
-    .formule-card .plan-included{font-size:11px;gap:6px;padding:6px 11px;white-space:nowrap;}
-    .formule-card .plan-included-check{width:14px;height:14px;}
-  }
   .formule-check{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex:none;transition:background .2s ease,border-color .2s ease;}
   .formule-check svg{width:16px;height:16px;color:#061520;opacity:0;transition:opacity .15s ease;}
   .formule-card.selected .formule-check{background:var(--grad-blue);border-color:transparent;}
@@ -802,81 +790,62 @@
   <div class="wrap">
     <div class="head" data-reveal>
       <p class="eyebrow"><i></i>Formules</p>
-      <h2>3 niveaux de prestation</h2>
+      <h2>Trois formules, un prix fixe</h2>
+      <p>Chaque formule reprend la précédente et ajoute des soins. Le prix ne change pas sur place.</p>
     </div>
     <div class="plans" data-reveal>
-      <div class="plan popular">
+      <div class="plan">
         <div>
           <div class="plan-name">Riviera</div>
           <div class="plan-sub">Un intérieur propre et frais</div>
         </div>
         <div class="plan-price"><span class="price-num"><b data-count="59">59</b> €</span> <span class="price-unit">/ intervention</span></div>
+        <div class="plan-dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Environ 1h30</div>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12c0-3 2-4 2-7M12 12c0-4 3-5 3-9M18 12c0-3 2-4 2-7"/><path d="M4 18h16"/></svg>Aspiration sièges, moquettes et coffre</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4M4 4v4M20 4h-4M20 4v4M4 20h4M4 20v-4M20 20h-4M20 20v-4"/></svg>Aspiration des recoins (rails de sièges, sous les pédales, vide-poches)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/><circle cx="8" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r=".6" fill="currentColor" stroke="none"/></svg>Dépoussiérage tableau de bord, contre-portes, aérateurs</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 4l7 7"/></svg>Nettoyage des vitres intérieures</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="7" ry="5"/><path d="M12 7V4M9 4h6"/></svg>Nettoyage rétroviseur intérieur</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c3 0 3-3 6-3s3 3 6 3"/><path d="M4 13c3 0 3-3 6-3s3 3 6 3"/><path d="M4 18c3 0 3-3 6-3s3 3 6 3"/></svg>Parfum d'ambiance</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Aspiration sièges, moquettes et coffre</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Aspiration des recoins : rails de sièges, sous les pédales, vide-poches</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dépoussiérage tableau de bord, contre-portes, aérateurs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Vitres intérieures et rétroviseur</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Parfum d'ambiance</li>
         </ul>
         <p class="plan-note">L'essentiel, toujours impeccable.</p>
-        <a href="#reservation" class="btn btn-grad" data-preselect="Riviera">Choisir cette formule</a>
+        <a href="#reservation" class="btn btn-ghost" data-preselect="Riviera">Choisir Riviera</a>
       </div>
       <div class="plan featured">
-        <div class="plan-badge badge-gold"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>Best seller</div>
+        <div class="plan-badge badge-gold"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>La plus choisie</div>
         <div>
           <div class="plan-name">Signature</div>
           <div class="plan-sub">Le soin du détail</div>
         </div>
         <div class="plan-price"><span class="price-num"><b data-count="89">89</b> €</span> <span class="price-unit">/ intervention</span></div>
-        <div class="plan-included-wrap" data-included-wrap="riviera-included-list">
-          <button type="button" class="plan-included" aria-expanded="false" aria-controls="riviera-included-list" data-included-toggle="riviera-included-list"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg><span class="plan-included-label">Tout le pack Riviera inclus</span><svg class="plan-included-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-          <ul class="plan-included-list" id="riviera-included-list" hidden>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12c0-3 2-4 2-7M12 12c0-4 3-5 3-9M18 12c0-3 2-4 2-7"/><path d="M4 18h16"/></svg>Aspiration sièges, moquettes et coffre</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4M4 4v4M20 4h-4M20 4v4M4 20h4M4 20v-4M20 20h-4M20 20v-4"/></svg>Aspiration des recoins (rails de sièges, sous les pédales, vide-poches)</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/><circle cx="8" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r=".6" fill="currentColor" stroke="none"/></svg>Dépoussiérage tableau de bord, contre-portes, aérateurs</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 4l7 7"/></svg>Nettoyage des vitres intérieures</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="7" ry="5"/><path d="M12 7V4M9 4h6"/></svg>Nettoyage rétroviseur intérieur</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c3 0 3-3 6-3s3 3 6 3"/><path d="M4 13c3 0 3-3 6-3s3 3 6 3"/><path d="M4 18c3 0 3-3 6-3s3 3 6 3"/></svg>Parfum d'ambiance</li>
-          </ul>
-        </div>
+        <div class="plan-dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Environ 2h15</div>
+        <p class="plan-included"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tout Riviera, plus :</p>
         <ul>
-          <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/><circle cx="8" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r=".6" fill="currentColor" stroke="none"/></svg>Nettoyage tableau de bord, contre-portes, pommeau de vitesse</li>
-          <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v4M4.9 15.5L8 13M19.1 15.5L16 13"/></svg>Nettoyage volant</li>
-          <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V9a3 3 0 0 1 3-3h1a3 3 0 0 1 3 3v2"/><path d="M6 20h13a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2h-6"/><path d="M6 20v-3"/><path d="M9 6h4"/></svg>Shampouinage tissu (sièges, tapis, moquettes)</li>
-          <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M8 10v9M13 10v9"/></svg>Nettoyage seuils de porte</li>
-          <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>Nettoyage plastiques coffre</li>
-          <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>Dressing plastiques</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nettoyage tableau de bord, contre-portes, volant, pommeau</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nettoyage tissu : sièges, tapis, moquettes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Seuils de porte et plastiques du coffre</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Dressing des plastiques</li>
         </ul>
         <p class="plan-note">Un intérieur comme neuf.</p>
-        <a href="#reservation" class="btn btn-grad" data-preselect="Signature">Choisir cette formule</a>
+        <a href="#reservation" class="btn btn-grad" data-preselect="Signature">Choisir Signature</a>
       </div>
       <div class="plan">
         <div>
           <div class="plan-name">Prestige</div>
-          <div class="plan-sub">L'excellence sans compromis</div>
+          <div class="plan-sub">Le traitement en profondeur</div>
         </div>
         <div class="plan-price"><span class="price-num"><b data-count="119">119</b> €</span> <span class="price-unit">/ intervention</span></div>
-        <div class="plan-included-wrap" data-included-wrap="signature-included-list">
-          <button type="button" class="plan-included" aria-expanded="false" aria-controls="signature-included-list" data-included-toggle="signature-included-list"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg><span class="plan-included-label">Tout le pack Signature inclus</span><svg class="plan-included-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-          <ul class="plan-included-list" id="signature-included-list" hidden>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/><circle cx="8" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r=".6" fill="currentColor" stroke="none"/></svg>Nettoyage tableau de bord, contre-portes, pommeau de vitesse</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v4M4.9 15.5L8 13M19.1 15.5L16 13"/></svg>Nettoyage volant</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V9a3 3 0 0 1 3-3h1a3 3 0 0 1 3 3v2"/><path d="M6 20h13a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2h-6"/><path d="M6 20v-3"/><path d="M9 6h4"/></svg>Shampouinage tissu (sièges, tapis, moquettes)</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M8 10v9M13 10v9"/></svg>Nettoyage seuils de porte</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>Nettoyage plastiques coffre</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>Dressing plastiques</li>
-          </ul>
-        </div>
+        <div class="plan-dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Environ 3h</div>
+        <p class="plan-included"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tout Signature, plus :</p>
         <ul>
-          <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V9a3 3 0 0 1 3-3h1a3 3 0 0 1 3 3v2"/><path d="M6 20h13a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2h-6"/><path d="M6 20v-3"/><path d="M9 6h4"/></svg>Extraction en profondeur sièges tissus (injection-extraction)</li>
-          <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 3l1.5 4.7L18 9l-4.5 1.6L12 15l-1.5-4.4L6 9l4.5-1.3z"/></svg>Détachage approfondi</li>
-          <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/></svg>Nettoyage cuir en profondeur</li>
-          <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 7 6 11a6 6 0 1 1-12 0c0-4 6-11 6-11z"/></svg>Nutrition / hydratation du cuir</li>
-          <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="6" cy="8" r="1.3"/><circle cx="11" cy="6" r="1"/><circle cx="16" cy="9" r="1.4"/><circle cx="8" cy="13" r="1"/><circle cx="13" cy="14" r="1.3"/><circle cx="18" cy="15" r="1"/><circle cx="5" cy="17" r="1.1"/><circle cx="10" cy="19" r="1"/><circle cx="15" cy="19" r="1.2"/></svg>Élimination du sable incrusté</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Shampouinage des tissus et tapis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Injection-extraction des sièges tissu</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Détachage approfondi</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nettoyage et nutrition du cuir</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Élimination du sable incrusté</li>
         </ul>
         <p class="plan-note">Pour les plus exigeants.</p>
-        <a href="#reservation" class="btn btn-grad" data-preselect="Prestige">Choisir cette formule</a>
+        <a href="#reservation" class="btn btn-ghost" data-preselect="Prestige">Choisir Prestige</a>
       </div>
     </div>
   </div>
@@ -906,13 +875,13 @@
               <input type="radio" name="formule" value="Riviera">
               <b class="formule-title">Riviera<span class="formule-sub">Un int&eacute;rieur propre et frais</span></b>
               <div class="plan-included-wrap formule-included-spacer" aria-hidden="true">
-                <div class="plan-included"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg><span class="plan-included-label">Tout le pack inclus</span></div>
+                <div class="plan-included"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="plan-included-label">Tout le pack inclus</span></div>
               </div>
               <ul class="formule-features">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12c0-3 2-4 2-7M12 12c0-4 3-5 3-9M18 12c0-3 2-4 2-7"/><path d="M4 18h16"/></svg>Aspiration si&egrave;ges, moquettes et coffre</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/><circle cx="8" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r=".6" fill="currentColor" stroke="none"/></svg>D&eacute;poussi&eacute;rage tableau de bord et a&eacute;rateurs</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 4l7 7"/></svg>Nettoyage des vitres int&eacute;rieures</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c3 0 3-3 6-3s3 3 6 3"/><path d="M4 13c3 0 3-3 6-3s3 3 6 3"/><path d="M4 18c3 0 3-3 6-3s3 3 6 3"/></svg>Parfum d'ambiance</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Aspiration si&egrave;ges, moquettes et coffre</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>D&eacute;poussi&eacute;rage tableau de bord et a&eacute;rateurs</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Nettoyage des vitres int&eacute;rieures</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Parfum d'ambiance</li>
               </ul>
               <div class="formule-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Environ 1h30</div>
               <div class="formule-bottom">
@@ -922,15 +891,15 @@
             </label>
             <label class="formule-card" data-formule-card="Signature">
               <input type="radio" name="formule" value="Signature">
-              <span class="formule-badge gold"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>Best seller</span>
+              <span class="formule-badge gold"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>La plus choisie</span>
               <b class="formule-title">Signature<span class="formule-sub">Le soin du d&eacute;tail</span></b>
               <div class="plan-included-wrap">
-                <div class="plan-included"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg><span class="plan-included-label">Tout le pack Riviera inclus</span></div>
+                <div class="plan-included"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="plan-included-label">Tout Riviera, plus :</span></div>
               </div>
               <ul class="formule-features">
-                <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/><circle cx="8" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r=".6" fill="currentColor" stroke="none"/></svg>Nettoyage tableau de bord, volant, pommeau de vitesse</li>
-                <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V9a3 3 0 0 1 3-3h1a3 3 0 0 1 3 3v2"/><path d="M6 20h13a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2h-6"/><path d="M6 20v-3"/><path d="M9 6h4"/></svg>Shampouinage tissu (si&egrave;ges, tapis, moquettes)</li>
-                <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M8 10v9M13 10v9"/></svg>Nettoyage seuils de porte</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nettoyage tableau de bord, volant, pommeau de vitesse</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nettoyage tissu (si&egrave;ges, tapis, moquettes)</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nettoyage seuils de porte</li>
               </ul>
               <div class="formule-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Environ 2h15</div>
               <div class="formule-bottom">
@@ -940,14 +909,15 @@
             </label>
             <label class="formule-card" data-formule-card="Prestige">
               <input type="radio" name="formule" value="Prestige">
-              <b class="formule-title">Prestige<span class="formule-sub">L'excellence sans compromis</span></b>
+              <b class="formule-title">Prestige<span class="formule-sub">Le traitement en profondeur</span></b>
               <div class="plan-included-wrap">
-                <div class="plan-included"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg><span class="plan-included-label">Tout le pack Signature inclus</span></div>
+                <div class="plan-included"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="plan-included-label">Tout Signature, plus :</span></div>
               </div>
               <ul class="formule-features">
-                <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V9a3 3 0 0 1 3-3h1a3 3 0 0 1 3 3v2"/><path d="M6 20h13a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2h-6"/><path d="M6 20v-3"/><path d="M9 6h4"/></svg>Extraction en profondeur si&egrave;ges tissus</li>
-                <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/></svg>Nettoyage cuir en profondeur + nutrition</li>
-                <li><span class="plan-plus">+</span><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="6" cy="8" r="1.3"/><circle cx="11" cy="6" r="1"/><circle cx="16" cy="9" r="1.4"/><circle cx="8" cy="13" r="1"/><circle cx="13" cy="14" r="1.3"/><circle cx="18" cy="15" r="1"/><circle cx="5" cy="17" r="1.1"/><circle cx="10" cy="19" r="1"/><circle cx="15" cy="19" r="1.2"/></svg>&Eacute;limination du sable incrust&eacute;</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Shampouinage des tissus et tapis</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Extraction en profondeur si&egrave;ges tissus</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nettoyage cuir en profondeur + nutrition</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>&Eacute;limination du sable incrust&eacute;</li>
               </ul>
               <div class="formule-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Environ 3h</div>
               <div class="formule-bottom">
@@ -1864,19 +1834,6 @@
     } else {
       revealEls.forEach(function(el){ el.classList.add('is-visible'); });
     }
-
-    /* ---- expandable "pack inclus" details ---- */
-    document.querySelectorAll('[data-included-toggle]').forEach(function(btn){
-      var list = document.getElementById(btn.getAttribute('data-included-toggle'));
-      var wrap = btn.closest('.plan-included-wrap');
-      if (!list) return;
-      btn.addEventListener('click', function(){
-        var open = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-        list.hidden = open;
-        if (wrap) wrap.classList.toggle('open', !open);
-      });
-    });
 
     /* ---- 3D tilt on pricing cards ---- */
     if (!reduceMotion && matchMedia('(hover: hover)').matches){
