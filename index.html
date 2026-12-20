@@ -184,6 +184,7 @@
   .head p{margin-top:16px;font-size:15.5px;}
   .head.row{max-width:none;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;}
   .head.row > div{max-width:640px;}
+  .head.center{max-width:640px;margin-inline:auto;text-align:center;}
 
   /* avis clients */
   .reviews-carousel{position:relative;}
@@ -307,46 +308,37 @@
   .club-savings{background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px;}
   .club-savings-row{display:flex;align-items:center;justify-content:space-between;font-size:16px;color:var(--text-muted);}
   .club-savings-count{font-family:var(--sans);font-weight:800;font-size:22px;color:var(--text);}
-  .club-savings input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;background:rgba(255,255,255,.16);outline:none;margin:2px 0;}
-  .club-savings input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:32px;height:32px;border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35);}
-  .club-savings input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#fff;border:none;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35);}
-  .club-savings-result{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--border);}
+  .club-savings input[type=range]{-webkit-appearance:none;appearance:none;width:100%;background:transparent;outline:none;border:none;margin:10px 0;padding:0;cursor:pointer;}
+  .club-savings input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--blue) var(--v,50%),rgba(255,255,255,.16) var(--v,50%));}
+  .club-savings input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--blue) var(--v,50%),rgba(255,255,255,.16) var(--v,50%));border:none;}
+  .club-savings input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--border);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25);margin-top:-6.5px;}
+  .club-savings input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--border);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25);}
+  .club-savings-result{display:flex;align-items:baseline;justify-content:space-between;}
   .club-savings-result span:first-child{font-size:16px;color:var(--text-muted);}
   .club-savings-amount{font-family:var(--sans);font-weight:800;font-size:28px;color:var(--text);}
   .club-savings-note{font-size:13.5px;color:var(--text-muted);margin-top:-8px;line-height:1.5;}
   .plan > a.btn{margin-top:auto;}
 
-  /* fidélité */
-  .loyalty-tracker{position:relative;padding-top:4px;}
-  .loyalty-tracker-line{position:absolute;top:25px;left:21px;right:21px;height:3px;background:rgba(255,255,255,.1);}
-  .loyalty-tracker-line-fill{position:absolute;top:25px;left:21px;width:77%;height:3px;background:var(--grad-gold);}
-  .loyalty-tracker-steps{position:relative;display:flex;justify-content:space-between;}
-  .loyalty-tstep{display:flex;flex-direction:column;align-items:center;gap:8px;width:42px;flex:none;}
-  .loyalty-node{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
-  .loyalty-tstep.done .loyalty-node{background:var(--grad-gold);box-shadow:var(--glow-gold);}
-  .loyalty-tstep.done .loyalty-node svg{width:18px;height:18px;color:#1a1304;}
-  .loyalty-tstep.reward .loyalty-node{border:2px solid var(--blue);background:rgba(47,168,217,.14);}
-  .loyalty-tstep.reward .loyalty-node svg{width:18px;height:18px;color:var(--blue);}
-  .loyalty-tlabel{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--text-muted);text-align:center;}
-  .loyalty-tstep.reward .loyalty-tlabel{color:var(--blue);}
-  .loyalty-highlight{font-size:15px;font-weight:700;color:#F0F2F4;}
   .gold-text{color:var(--gold);}
 
-  /* parrainage */
-  .referral{border-top:1px solid var(--border);}
-  .referral-grid{display:grid;gap:14px;grid-template-columns:1fr;max-width:520px;margin-inline:auto;}
-  @media (min-width:600px){ .referral-grid{grid-template-columns:1fr 1fr;} }
-  .referral-card{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:16px 18px;text-align:center;box-shadow:var(--shadow-card);display:flex;flex-direction:column;align-items:center;gap:3px;transition:box-shadow .3s var(--ease-lift),transform .25s var(--ease-lift);}
-  .referral-card:hover{box-shadow:var(--shadow-card-hover);transform:translateY(-3px);}
-  .referral-card-gold{border-color:rgba(201,164,92,.4);}
-  .referral-icon{width:32px;height:32px;border-radius:10px;background:var(--grad-soft);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow-chip);display:flex;align-items:center;justify-content:center;color:var(--blue);margin-bottom:4px;}
-  .referral-card-gold .referral-icon{color:var(--gold);}
-  .referral-icon svg{width:16px;height:16px;}
-  .referral-card b{font-family:var(--display);text-transform:uppercase;font-size:14.5px;letter-spacing:.04em;color:var(--text-muted);}
-  .referral-amount{font-family:var(--display);font-size:26px;color:#7FE0FF;line-height:1;}
-  .referral-card-gold .referral-amount{color:#F0C878;}
-  .referral-card p{font-size:12px;margin-top:1px;}
-  .referral-note{max-width:560px;margin:18px auto 0;text-align:center;font-size:12.5px;color:var(--text-muted);}
+  /* avantages */
+  .perks{display:grid;gap:18px;grid-template-columns:1fr;align-items:stretch;}
+  @media (min-width:860px){ .perks{grid-template-columns:repeat(3,1fr);} }
+  .perk{border:1px solid var(--border);background:var(--surface);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-card);}
+  .perk.featured{border-color:rgba(201,164,92,.4);}
+  .perk-head{display:flex;align-items:center;gap:10px;}
+  .perk-icon{width:34px;height:34px;border-radius:10px;background:var(--grad-soft);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow-chip);display:flex;align-items:center;justify-content:center;color:var(--gold);flex:none;}
+  .perk-icon svg{width:17px;height:17px;}
+  .perk-title{font-family:var(--display);text-transform:uppercase;font-size:16px;letter-spacing:.01em;}
+  .perk-price{font-family:var(--display);font-size:24px;color:var(--gold);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;}
+  .perk-price span{font-family:var(--sans);font-size:11.5px;color:var(--text-muted);font-weight:700;text-transform:none;letter-spacing:0;}
+  .perk p{font-size:13px;}
+  .perk .btn{margin-top:auto;align-self:flex-start;}
+  .perk .btn-text{margin-top:auto;}
+
+  .stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;}
+  .stamp{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px dashed rgba(201,164,92,.4);font-size:12px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums;}
+  .stamp.last{border:1px solid var(--blue);color:var(--blue);font-size:10.5px;}
 
   /* zone */
   .zone{border-top:1px solid var(--border);}
@@ -601,9 +593,8 @@
     <a href="#" class="brand" aria-label="Retour à l'accueil"><img src="assets/raphwash-logo.png" alt="RaphWash"></a>
     <ul class="nav-links">
       <li><a href="#tarifs">Formules</a></li>
-      <li><a href="#club">Abonnement mensuel</a></li>
+      <li><a href="#avantages">Avantages</a></li>
       <li><a href="#avis">Avis</a></li>
-      <li><a href="#fidelite">Fidélité</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <a href="tel:+33608228136" class="nav-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>06 08 22 81 36</span></a>
@@ -615,9 +606,8 @@
   <div class="mobile-menu" id="mobile-menu" hidden>
     <ul class="mobile-menu-links">
       <li><a href="#tarifs">Formules</a></li>
-      <li><a href="#club">Abonnement mensuel</a></li>
+      <li><a href="#avantages">Avantages</a></li>
       <li><a href="#avis">Avis</a></li>
-      <li><a href="#fidelite">Fidélité</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <a href="tel:+33608228136" class="mobile-menu-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>06 08 22 81 36</span></a>
@@ -926,69 +916,54 @@
   </div>
 </section>
 
-<section id="club">
+<section id="avantages">
   <div class="wrap">
-    <div class="head" data-reveal>
-      <p class="eyebrow">Abonnement mensuel</p>
-      <h2>Le RaphWash Club</h2>
-      <p>Une voiture toujours impeccable, sans y penser.<br>Un passage par mois, directement chez vous.</p>
+    <div class="head center" data-reveal>
+      <p class="eyebrow">Avantages</p>
+      <h2>Abonnement, parrainage et fidélité</h2>
     </div>
-    <div class="plans single" data-reveal>
-      <div class="plan featured">
-        <div class="plan-badge badge-gold"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>Abonnement</div>
-        <div>
-          <div class="plan-name">RaphWash Club</div>
-          <div class="plan-sub">Formule Signature</div>
-        </div>
-        <div class="plan-price"><span class="price-num"><b data-count="75">75</b> €</span> <span class="price-unit">/ mois</span></div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="8" cy="14" r="1" fill="currentColor" stroke="none"/></svg>1 passage par mois, créneau à convenir librement à chaque fois</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2"/><path d="M6 10v8.5a1 1 0 0 0 1 1h3.5v-5.5h3v5.5H17a1 1 0 0 0 1-1V10"/></svg>Intervention à domicile, sans frais de déplacement</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8 8 0 1 0 6.3 17.7"/><polyline points="20 5 20 11 14 11"/></svg>Engagement 3 mois, résiliable ensuite sans frais</li>
-        </ul>
+    <div class="perks" data-reveal>
+      <div class="perk featured">
+        <div class="perk-head"><div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div><div class="perk-title">RaphWash Club</div></div>
+        <div class="perk-price"><b data-count="75">75</b> &euro; <span>/ mois</span></div>
+        <p>Une formule Signature par mois, chez vous, cr&eacute;neau au choix &agrave; chaque fois. Soit 14&euro; de moins qu'une Signature ponctuelle &agrave; 89&euro;. Engagement 3 mois, r&eacute;siliable ensuite sans frais.</p>
 
         <div class="club-savings">
           <div class="club-savings-row">
             <span>Passages par an</span>
-            <span class="club-savings-count" id="club-count">6</span>
+            <span class="club-savings-count" id="club-count">3</span>
           </div>
-          <input type="range" id="club-slider" min="1" max="12" step="1" value="6" aria-label="Nombre de passages par an">
+          <input type="range" id="club-slider" min="3" max="12" step="1" value="3" aria-label="Nombre de passages par an">
           <div class="club-savings-result">
-            <span>Économie avec le Club</span>
-            <span class="club-savings-amount"><b id="club-amount">84</b> €</span>
+            <span>&Eacute;conomie avec le Club</span>
+            <span class="club-savings-amount"><b id="club-amount">42</b> €</span>
           </div>
-          <p class="club-savings-note">Par rapport à une Signature ponctuelle à 89&nbsp;€.</p>
+          <p class="club-savings-note">Par rapport &agrave; une Signature ponctuelle &agrave; 89&nbsp;€.</p>
         </div>
 
-        <p class="plan-note">*Remise incluse par rapport au tarif ponctuel de la formule Signature (89€).</p>
         <a href="#contact" class="btn btn-grad">Rejoindre le Club</a>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="referral" id="parrainage">
-  <div class="wrap">
-    <div class="head" data-reveal>
-      <p class="eyebrow">Parrainage</p>
-      <h2>Parlez de RaphWash autour de vous</h2>
-      <p>Votre proche réserve sa première prestation : vous gagnez tous les deux 10€.</p>
-    </div>
-    <div class="referral-grid" data-reveal>
-      <div class="referral-card">
-        <div class="referral-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <b>Vous, le parrain</b>
-        <div class="referral-amount">-10 €</div>
-        <p>sur votre prochaine prestation, dès que votre filleul a réservé la sienne.</p>
+      <div class="perk">
+        <div class="perk-head"><div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="perk-title">Parrainage</div></div>
+        <div class="perk-price">-10&euro; <span>chacun, pour vous et votre filleul</span></div>
+        <p>Votre filleul indique votre nom lors de sa r&eacute;servation. Vous gagnez -10&euro; sur votre prochaine prestation, et lui -10&euro; sur la sienne. Les montants sont d&eacute;duits du solde r&eacute;gl&eacute; sur place.</p>
       </div>
-      <div class="referral-card referral-card-gold">
-        <div class="referral-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8"/><path d="M16.5 8a2.5 2.5 0 0 0 0-5C14 3 12 8 12 8"/></svg></div>
-        <b>Votre filleul</b>
-        <div class="referral-amount">-10 €</div>
-        <p>sur sa première prestation, en mentionnant votre nom lors de sa réservation.</p>
+
+      <div class="perk">
+        <div class="perk-head"><div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg></div><div class="perk-title">Carte de fid&eacute;lit&eacute;</div></div>
+        <div class="stamps" aria-label="5 prestations, la sixième à -50%">
+          <span class="stamp">1</span>
+          <span class="stamp">2</span>
+          <span class="stamp">3</span>
+          <span class="stamp">4</span>
+          <span class="stamp">5</span>
+          <span class="stamp last">-50%</span>
+        </div>
+        <p>Apr&egrave;s 5 prestations, la 6&egrave;me est &agrave; <span class="gold-text">-50%</span>, sur toutes les formules. Sans date d'expiration, suivi automatique &agrave; chaque r&eacute;servation.</p>
+        <a href="#reservation" class="btn-text">R&eacute;server maintenant &rarr;</a>
       </div>
     </div>
-    <p class="referral-note">Pour en profiter, votre filleul indique simplement votre nom (message lors de la réservation, ou en nous contactant directement). Les 10€ sont déduits du solde réglé sur place, le jour de l'intervention.</p>
   </div>
 </section>
 
@@ -1144,39 +1119,6 @@
   </div>
 </section>
 
-<section id="fidelite">
-  <div class="wrap">
-    <div class="head" data-reveal>
-      <p class="eyebrow">Programme de fidélité</p>
-      <h2>5 prestations, la 6ème à -50%</h2>
-      <p>Après 5 prestations chez RaphWash, bénéficiez de -50% sur la 6ème.</p>
-    </div>
-    <div class="plans single" data-reveal>
-      <div class="plan featured">
-        <div class="plan-badge badge-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg>Fidélité</div>
-        <div>
-          <div class="plan-name">Carte de fidélité</div>
-          <div class="plan-sub">Valable sur toutes les formules</div>
-        </div>
-        <div class="loyalty-tracker">
-          <div class="loyalty-tracker-line"></div>
-          <div class="loyalty-tracker-line-fill"></div>
-          <div class="loyalty-tracker-steps">
-            <div class="loyalty-tstep done"><div class="loyalty-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><div class="loyalty-tlabel">1</div></div>
-            <div class="loyalty-tstep done"><div class="loyalty-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><div class="loyalty-tlabel">2</div></div>
-            <div class="loyalty-tstep done"><div class="loyalty-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><div class="loyalty-tlabel">3</div></div>
-            <div class="loyalty-tstep done"><div class="loyalty-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><div class="loyalty-tlabel">4</div></div>
-            <div class="loyalty-tstep done"><div class="loyalty-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><div class="loyalty-tlabel">5</div></div>
-            <div class="loyalty-tstep reward"><div class="loyalty-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7S9 2 6.5 3.5 8 7 12 7z"/><path d="M12 7s3-5 5.5-3.5S16 7 12 7z"/></svg></div><div class="loyalty-tlabel">-50%</div></div>
-          </div>
-        </div>
-        <p class="loyalty-highlight">Au bout de <span class="gold-text">5 prestations</span>, la 6ème est à <span class="gold-text">-50%</span></p>
-        <p class="plan-note">*Sans date d'expiration — le suivi est fait automatiquement à chaque réservation.</p>
-        <a href="#reservation" class="btn btn-grad">Réserver maintenant →</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="faq">
   <div class="wrap">
@@ -1260,7 +1202,7 @@
   <div class="wrap foot-grid">
     <ul class="foot-links">
       <li><a href="#tarifs">Formules</a></li>
-      <li><a href="#parrainage">Parrainage</a></li>
+      <li><a href="#avantages">Avantages</a></li>
       <li><a href="#zone">Zone d'intervention</a></li>
       <li><a href="#horaires">Horaires</a></li>
       <li><a href="#reservation">Réservation</a></li>
@@ -2040,7 +1982,7 @@
       countEl.textContent = n;
       amountEl.textContent = n * (PRICE_PONCTUEL - PRICE_CLUB);
       var pct = (n - slider.min) / (slider.max - slider.min) * 100;
-      slider.style.background = 'linear-gradient(to right, var(--blue) ' + pct + '%, rgba(255,255,255,.12) ' + pct + '%)';
+      slider.style.setProperty('--v', pct + '%');
     }
     slider.addEventListener('input', update);
     update();
