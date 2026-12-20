@@ -2053,24 +2053,37 @@
     var prevBtn = document.getElementById('reviews-prev');
     var nextBtn = document.getElementById('reviews-next');
     if (!grid || !prevBtn || !nextBtn) return;
-    function cardStep(){
-      var card = grid.querySelector('.review-card');
-      if (!card) return 300;
-      var marginRight = parseFloat(getComputedStyle(card).marginRight || '16');
-      return card.getBoundingClientRect().width + marginRight;
-    }
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.review-card'));
+    var current = 0;
+
     function updateButtons(){
-      var maxScroll = grid.scrollWidth - grid.clientWidth - 2;
-      prevBtn.disabled = grid.scrollLeft <= 2;
-      nextBtn.disabled = grid.scrollLeft >= maxScroll;
+      prevBtn.disabled = current <= 0;
+      nextBtn.disabled = current >= cards.length - 1;
     }
-    prevBtn.addEventListener('click', function(){ grid.scrollBy({ left: -cardStep(), behavior: 'smooth' }); });
-    nextBtn.addEventListener('click', function(){ grid.scrollBy({ left: cardStep(), behavior: 'smooth' }); });
-    grid.addEventListener('scroll', updateButtons, { passive: true });
-    window.addEventListener('resize', updateButtons);
+    function goTo(i){
+      current = Math.max(0, Math.min(cards.length - 1, i));
+      cards[current].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      updateButtons();
+    }
+    function nearestIndex(){
+      var center = grid.scrollLeft + grid.clientWidth / 2;
+      var best = 0, bestDist = Infinity;
+      cards.forEach(function(card, i){
+        var cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        var dist = Math.abs(cardCenter - center);
+        if (dist < bestDist){ bestDist = dist; best = i; }
+      });
+      return best;
+    }
+    prevBtn.addEventListener('click', function(){ goTo(current - 1); });
+    nextBtn.addEventListener('click', function(){ goTo(current + 1); });
+    var scrollTimer;
+    grid.addEventListener('scroll', function(){
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function(){ current = nearestIndex(); updateButtons(); }, 120);
+    }, { passive: true });
     grid.scrollLeft = 0;
     updateButtons();
-    window.addEventListener('load', function(){ grid.scrollLeft = 0; updateButtons(); });
   })();
 </script>
 
