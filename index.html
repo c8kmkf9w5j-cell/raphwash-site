@@ -189,7 +189,7 @@
   .reviews-carousel{position:relative;}
   .reviews-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding-bottom:4px;}
   .reviews-grid::-webkit-scrollbar{display:none;}
-  .review-card{scroll-snap-align:start;flex:0 0 280px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-card);}
+  .review-card{scroll-snap-align:center;flex:0 0 100%;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-card);}
   @media (min-width:540px){ .review-card{flex-basis:300px;} }
   .reviews-nav{display:flex;gap:10px;margin-top:16px;justify-content:center;}
   .reviews-nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s ease,color .15s ease;flex:none;}
@@ -739,7 +739,7 @@
       <a class="btn btn-ghost small" href="https://maps.google.com/?cid=11468624083968811113" target="_blank" rel="noopener">Lire les 22 avis sur Google &rarr;</a>
     </div>
     <div class="reviews-carousel">
-    <div class="reviews-grid" id="reviews-grid" data-reveal>
+    <div class="reviews-grid" id="reviews-grid">
       <figure class="review-card">
         <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <blockquote>Je recommande vivement Rapha&euml;l de RaphWash&nbsp;! Nettoyage int&eacute;rieur impeccable&nbsp;: s&eacute;rieux, ponctuel et attentif aux moindres d&eacute;tails. Ma voiture est comme neuve. Apr&egrave;s une exp&eacute;rience pareille, je prends l'abonnement sans h&eacute;siter.</blockquote>
@@ -2068,7 +2068,9 @@
     nextBtn.addEventListener('click', function(){ grid.scrollBy({ left: cardStep(), behavior: 'smooth' }); });
     grid.addEventListener('scroll', updateButtons, { passive: true });
     window.addEventListener('resize', updateButtons);
+    grid.scrollLeft = 0;
     updateButtons();
+    window.addEventListener('load', function(){ grid.scrollLeft = 0; updateButtons(); });
   })();
 </script>
 
