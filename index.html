@@ -416,11 +416,6 @@
   .hours dt{margin:0;font-size:14px;color:var(--text-muted);}
   .hours dd{margin:0;font-size:16px;color:var(--text);font-weight:500;}
 
-  form{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px;}
-  .field{display:flex;flex-direction:column;gap:7px;}
-  .field label{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);font-weight:800;}
-  .row2{display:grid;gap:18px;grid-template-columns:1fr;}
-  @media (min-width:520px){ .row2{grid-template-columns:1fr 1fr;} }
   input,select,textarea{
     background:var(--surface-2);border:1px solid var(--border);color:var(--text);
     padding:11px 13px;border-radius:10px;font-family:var(--sans);font-size:14px;
@@ -436,98 +431,78 @@
   .autocomplete-item{padding:10px 13px;font-size:13.5px;cursor:pointer;}
   .autocomplete-item:hover,.autocomplete-item.active{background:var(--surface-2);color:var(--blue);}
 
-  /* stepper */
-  .stepper{position:relative;display:flex;justify-content:space-between;gap:6px;margin-bottom:36px;}
-  .stepper::before{content:"";position:absolute;top:19px;left:6%;right:6%;height:1px;background:var(--border);z-index:0;}
-  .step-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:9px;flex:1;min-width:0;}
-  .step-circle{width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-chip);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;color:var(--text-muted);transition:background .2s,border-color .2s,box-shadow .2s;}
-  .step-node.active .step-circle{background:var(--grad-blue);color:#f2f2ee;border-color:transparent;box-shadow:0 0 0 6px rgba(92,192,236,.15), inset 0 1px 0 rgba(255,255,255,.35);}
-  .step-node.done{cursor:pointer;}
-  .step-node.done .step-circle{background:var(--grad-gold);color:#061520;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.4);}
-  .step-node.done .step-circle svg{width:15px;height:15px;}
-  .step-label{font-size:10.5px;font-weight:700;text-align:center;color:var(--text-muted);letter-spacing:.01em;line-height:1.3;padding-inline:2px;}
-  .step-node.active .step-label{color:var(--text);}
-  @media (min-width:640px){ .step-label{font-size:12px;} }
+  .book{display:grid;gap:28px;align-items:start;}
+  @media (min-width:900px){ .book{grid-template-columns:minmax(0,1fr) 340px;gap:32px;} }
+  .book-form{display:grid;gap:30px;}
+  .book-form fieldset{border:0;margin:0;padding:0;min-width:0;}
+  .book-form legend{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;margin-bottom:14px;padding:0;color:var(--text);}
+  .book-form legend .n{display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;color:var(--text-muted);flex:none;}
 
-  .wizard-grid{display:grid;gap:34px;}
-  .wizard-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;order:1;box-shadow:var(--shadow-card);}
-  .wizard-aside{order:2;}
-  .step-title{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:20px;}
+  .opts{display:grid;gap:8px;}
+  .opt{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:56px;border:1px solid var(--border);border-radius:12px;background:var(--surface);cursor:pointer;transition:border-color .15s ease,background-color .15s ease;}
+  .opt:hover{border-color:rgba(92,192,236,.4);}
+  .opt:has(input:checked){border-color:var(--blue);background:rgba(92,192,236,.08);}
+  .opt input{accent-color:var(--blue);width:18px;height:18px;margin:0;flex:none;}
+  .opt-n{flex:1;display:flex;flex-direction:column;gap:2px;}
+  .opt-n b{font-weight:600;font-size:15px;}
+  .opt-n small{font-size:13px;color:var(--text-muted);}
+  .opt-p{font-weight:600;font-variant-numeric:tabular-nums;color:var(--text);}
 
-  .formule-pick{display:flex;flex-direction:column;gap:18px;}
-  @media (min-width:760px){ .formule-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:20px;} .formule-card{justify-content:space-between;} .formule-price{display:flex;flex-direction:column;gap:2px;} }
-  .formule-card{position:relative;border:1px solid var(--border);background:var(--surface-2);border-radius:16px;padding:22px 24px;cursor:pointer;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-card);transition:border-color .2s ease,background .2s ease,box-shadow .25s var(--ease-lift),transform .25s var(--ease-lift);}
-  .formule-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-card-hover);}
-  .formule-card input{position:absolute;opacity:0;width:0;height:0;}
-  .formule-card.selected{border-color:var(--blue);background:rgba(92,192,236,.1);box-shadow:var(--shadow-card-hover), 0 0 0 1px rgba(92,192,236,.3);}
+  .opts2{display:grid;gap:8px;}
+  .opt2{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:64px;padding:10px 10px 10px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:border-color .15s ease,background-color .15s ease;}
+  .opt2:hover{border-color:rgba(92,192,236,.4);}
+  .opt2:has(input:checked){border-color:var(--blue);background:rgba(92,192,236,.08);}
+  .opt2.option-locked{cursor:default;opacity:.65;}
+  .opt2 input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
+  .o-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);flex:none;}
+  .o-ic svg{width:18px;height:18px;}
+  .o-body{display:grid;gap:2px;min-width:0;}
+  .o-tl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;}
+  .o-t{font-weight:600;font-size:15px;}
+  .o-d{font-size:13px;color:var(--text-muted);}
+  .o-b{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:rgba(92,192,236,.12);color:var(--blue);font-size:11.5px;font-weight:600;}
+  .o-side{display:flex;align-items:center;gap:14px;flex:none;}
+  .o-p{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text);}
+  .o-btn{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 4px 0 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);font-size:13.5px;font-weight:600;white-space:nowrap;color:var(--text-muted);transition:background-color .15s ease,border-color .15s ease,color .15s ease;}
+  .o-sq{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:var(--surface-2);flex:none;}
+  .o-sq svg{width:16px;height:16px;}
+  .o-btn .done,.o-btn .inc,.o-sq .i-check{display:none;}
+  .opt2:has(input:checked) .o-btn{background:var(--blue);border-color:var(--blue);color:#061520;}
+  .opt2:has(input:checked) .o-sq{background:rgba(255,255,255,.18);}
+  .opt2:has(input:checked) .add,.opt2:has(input:checked) .i-plus{display:none;}
+  .opt2:has(input:checked) .done,.opt2:has(input:checked) .i-check{display:inline;}
+  .opt2.option-locked .add,.opt2.option-locked .i-plus{display:none;}
+  .opt2.option-locked .inc,.opt2.option-locked .i-check{display:inline;}
+  .opt2.option-locked .o-btn{background:rgba(92,192,236,.1);border-color:rgba(92,192,236,.3);color:var(--blue);}
 
-  .formule-badge{position:absolute;top:-14px;left:24px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:7px 15px;border-radius:999px;background:var(--grad-blue);color:#061520;box-shadow:var(--glow-blue), inset 0 1px 0 rgba(255,255,255,.35);}
-  .formule-badge.gold{background:var(--grad-gold);color:#061520;box-shadow:var(--glow-gold), inset 0 1px 0 rgba(255,255,255,.45);}
-  .formule-badge svg{width:12px;height:12px;flex:none;}
+  .fields{display:grid;gap:14px;grid-template-columns:1fr;}
+  @media (min-width:520px){ .fields{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);} }
+  .fld{display:grid;gap:7px;font-size:13px;color:var(--text-muted);}
+  .fld input,.fld select{height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:15px var(--sans);}
+  .fld input::placeholder{color:var(--text-muted);}
 
-  .formule-title{font-family:var(--display);font-weight:600;font-size:22px;}
-  .formule-sub{display:block;margin-top:4px;font-size:14px;color:var(--text-muted);}
+  .recap{padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-card);display:grid;gap:18px;}
+  @media (min-width:900px){ .recap{position:sticky;top:96px;} }
+  .recap-t{font-weight:600;font-size:17px;}
+  .recap dl{display:grid;gap:10px;font-size:14.5px;margin:0;}
+  .recap dl div{display:flex;justify-content:space-between;gap:12px;}
+  .recap dt{color:var(--text-muted);}
+  .recap dd{font-variant-numeric:tabular-nums;font-weight:500;margin:0;}
+  .recap .tot{padding-top:14px;border-top:1px solid var(--border);align-items:flex-end;}
+  .recap .tot dt{color:var(--text);font-weight:600;}
+  .recap .tot dd{font-family:var(--display);font-size:32px;font-weight:600;color:var(--gold);letter-spacing:-.02em;}
+  .recap .sub{font-size:13px;}
+  .recap .sub dt,.recap .sub dd{color:var(--text-muted);font-weight:400;}
+  .btn.wide{width:100%;}
+  .btn.wide svg{width:18px;height:18px;flex:none;}
+  .fine{font-size:12.5px;color:var(--text-muted);line-height:1.5;margin:0;}
+  .fine a{color:var(--text-muted);}
 
-  .formule-features{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
-  @media (min-width:760px){ .formule-features{flex:1 1 auto;} .formule-title{min-height:78px;} }
-  .formule-features li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text-muted);}
-  .formule-features li svg{width:16px;height:16px;flex:none;margin-top:2px;color:#9a9fa5;}
-  .formule-included-spacer{display:none;visibility:hidden;}
-  @media (min-width:760px){ .formule-included-spacer{display:block;} }
-
-  .formule-meta{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text-muted);}
-  .formule-meta svg{width:15px;height:15px;color:var(--blue);flex:none;}
-
-  .formule-bottom{display:flex;align-items:center;justify-content:space-between;}
-  .formule-price{font-family:var(--display);font-size:36px;color:var(--blue);font-weight:600;letter-spacing:-.02em;}
-  .formule-price-gold{color:var(--gold);}
-
-  .formule-price .price-unit{font-family:var(--sans);font-size:14px;color:var(--text-muted);font-weight:400;text-transform:none;text-shadow:none;}
-  .formule-card .plan-included-wrap{align-self:flex-start;max-width:100%;}
-  .formule-check{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex:none;transition:background .2s ease,border-color .2s ease;}
-  .formule-check svg{width:16px;height:16px;color:#061520;opacity:0;transition:opacity .15s ease;}
-  .formule-card.selected .formule-check{background:var(--grad-blue);border-color:transparent;}
-  .formule-card.selected .formule-check svg{opacity:1;}
-
-  .options-intro{margin-bottom:18px;font-size:14px;color:var(--text-muted);}
-  .options-list{display:flex;flex-direction:column;gap:14px;}
-  .option-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--border);background:var(--surface-2);border-radius:12px;padding:16px 18px;cursor:pointer;transition:border-color .2s ease,background .2s ease;}
-  .option-row:hover{border-color:rgba(92,192,236,.4);}
-  .option-row b{display:block;font-size:15px;font-weight:700;}
-  .option-sub{display:block;margin-top:3px;font-size:12.5px;color:var(--text-muted);}
-  .option-right{display:flex;align-items:center;gap:12px;flex:none;}
-  .option-price{font-family:var(--display);font-size:16px;color:#7FE0FF;}
-  .option-included{font-size:11px;font-weight:800;color:#7fd9a4;text-transform:uppercase;letter-spacing:.04em;}
-  .option-row input{position:absolute;opacity:0;width:0;height:0;}
-  .option-box{width:24px;height:24px;border-radius:7px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex:none;transition:background .2s ease,border-color .2s ease;}
-  .option-box::after{content:"";width:11px;height:7px;border-left:2.5px solid #061520;border-bottom:2.5px solid #061520;transform:rotate(-45deg) translateY(-1px);opacity:0;}
-  .option-row input:checked ~ .option-box{background:var(--grad-blue);border-color:transparent;}
-  .option-row input:checked ~ .option-box::after{opacity:1;}
-  .option-row.option-locked{cursor:default;opacity:.55;}
-
-  .slot-note{margin-top:16px;font-size:12.5px;color:var(--text-muted);}
-
-  .calendly-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:10px;margin-top:18px;box-shadow:var(--shadow-card);overflow:hidden;}
-  .secure-note{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#7fd9a4;margin-top:14px;}
-  .secure-note svg{width:14px;height:14px;flex:none;}
-
-  .recap-box{border:1px solid var(--border);background:var(--surface-2);border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:9px;margin-bottom:18px;box-shadow:var(--shadow-card);}
-  .recap-row{display:flex;justify-content:space-between;gap:12px;font-size:14px;}
-  .recap-row span:first-child{color:var(--text-muted);}
-  .recap-row span:last-child{font-weight:700;text-align:right;}
-  .recap-row.recap-highlight span{color:var(--gold);font-weight:800;}
-  .recap-row.recap-highlight{border-top:1px solid var(--border);padding-top:9px;}
-  .recap-note{font-size:11.5px;color:var(--text-muted);font-style:italic;margin-top:-2px;}
-
-  .wizard-actions{position:sticky;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:28px;background:rgba(15,32,54,.92);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-card-hover);}
-  .wiz-total{display:flex;flex-direction:column;align-items:center;line-height:1.25;flex:none;}
-  .wiz-total span{font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;}
-  .wiz-total strong{font-family:var(--display);font-size:19px;color:var(--gold);white-space:nowrap;}
-  .wizard-actions .btn{white-space:nowrap;}
-  @media (max-width:380px){ .wizard-actions{padding:12px 10px;gap:8px;} .btn-ghost, .wizard-actions .btn{padding-inline:16px;} }
-  @media (max-width:400px){ .wizard-actions .btn{font-size:14px;padding-inline:16px;} .wizard-actions .btn-ghost{padding-inline:14px;} }
-  .wizard-error{font-size:13px;color:var(--gold);margin-top:14px;display:none;}
-  .wizard-error.show{display:block;}
+  .book-calendar{margin-top:40px;}
+  .slot-note{font-size:12.5px;color:var(--text-muted);}
+  .calendly-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:10px;margin-top:16px;box-shadow:var(--shadow-card);overflow:hidden;}
+  .secure-note{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-muted);margin-top:14px;}
+  .secure-note svg{width:14px;height:14px;flex:none;color:var(--blue);}
 
   footer{padding-block:40px;}
   .foot-grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:center;}
@@ -855,151 +830,102 @@
   <div class="wrap">
     <div class="head" data-reveal>
       <p class="eyebrow"><i></i>Réservation</p>
-      <h2>Réservez votre prestation</h2>
-      <p>4 étapes pour choisir votre formule et réserver votre créneau directement en ligne.</p>
+      <h2>Réserver votre créneau</h2>
+      <p>Trois choix, puis le calendrier. Vous réglez 10&nbsp;% en ligne pour bloquer le créneau, le reste sur place.</p>
     </div>
 
-    <div class="stepper" id="wiz-stepper" data-reveal>
-      <div class="step-node" data-node="1"><div class="step-circle">1</div><div class="step-label">Formule</div></div>
-      <div class="step-node" data-node="2"><div class="step-circle">2</div><div class="step-label">Options</div></div>
-      <div class="step-node" data-node="3"><div class="step-circle">3</div><div class="step-label">Véhicule &amp; lieu</div></div>
-      <div class="step-node" data-node="4"><div class="step-circle">4</div><div class="step-label">Créneau</div></div>
-    </div>
-
-    <div class="wizard-grid" data-reveal>
-      <div id="devis-form" class="wizard-panel">
-        <div class="step-panel" data-step="1">
-          <div class="step-title">Étape 1 — Choisissez votre formule</div>
-          <div class="formule-pick">
-            <label class="formule-card" data-formule-card="Riviera">
+    <div class="book" data-reveal>
+      <form class="book-form" id="devis-form" onsubmit="return false">
+        <fieldset>
+          <legend><span class="n">1</span>Formule</legend>
+          <div class="opts">
+            <label class="opt">
               <input type="radio" name="formule" value="Riviera">
-              <b class="formule-title">Riviera<span class="formule-sub">Un int&eacute;rieur propre et frais</span></b>
-              <div class="plan-included-wrap formule-included-spacer" aria-hidden="true">
-                <div class="plan-included"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="plan-included-label">Tout le pack inclus</span></div>
-              </div>
-              <ul class="formule-features">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Aspiration si&egrave;ges, moquettes et coffre</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>D&eacute;poussi&eacute;rage tableau de bord et a&eacute;rateurs</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Nettoyage des vitres int&eacute;rieures</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Parfum d'ambiance</li>
-              </ul>
-              <div class="formule-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Environ 1h30</div>
-              <div class="formule-bottom">
-                <span class="formule-price"><span class="price-num"><b data-count="59">59</b> €</span></span>
-                <span class="formule-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-              </div>
+              <span class="opt-n"><b>Riviera</b><small>Environ 1h30</small></span>
+              <span class="opt-p">59 €</span>
             </label>
-            <label class="formule-card" data-formule-card="Signature">
-              <input type="radio" name="formule" value="Signature">
-              <span class="formule-badge gold"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>La plus choisie</span>
-              <b class="formule-title">Signature<span class="formule-sub">Le soin du d&eacute;tail</span></b>
-              <div class="plan-included-wrap">
-                <div class="plan-included"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="plan-included-label">Tout Riviera, plus :</span></div>
-              </div>
-              <ul class="formule-features">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nettoyage tableau de bord, volant, pommeau de vitesse</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nettoyage tissu (si&egrave;ges, tapis, moquettes)</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nettoyage seuils de porte</li>
-              </ul>
-              <div class="formule-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Environ 2h15</div>
-              <div class="formule-bottom">
-                <span class="formule-price formule-price-gold"><span class="price-num"><b data-count="89">89</b> €</span></span>
-                <span class="formule-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-              </div>
+            <label class="opt">
+              <input type="radio" name="formule" value="Signature" checked>
+              <span class="opt-n"><b>Signature</b><small>Environ 2h15</small></span>
+              <span class="opt-p">89 €</span>
             </label>
-            <label class="formule-card" data-formule-card="Prestige">
+            <label class="opt">
               <input type="radio" name="formule" value="Prestige">
-              <b class="formule-title">Prestige<span class="formule-sub">Le traitement en profondeur</span></b>
-              <div class="plan-included-wrap">
-                <div class="plan-included"><svg class="plan-included-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="plan-included-label">Tout Signature, plus :</span></div>
-              </div>
-              <ul class="formule-features">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Shampouinage des tissus et tapis</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Extraction en profondeur si&egrave;ges tissus</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nettoyage cuir en profondeur + nutrition</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>&Eacute;limination du sable incrust&eacute;</li>
-              </ul>
-              <div class="formule-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Environ 3h</div>
-              <div class="formule-bottom">
-                <span class="formule-price"><span class="price-num"><b data-count="119">119</b> €</span></span>
-                <span class="formule-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-              </div>
+              <span class="opt-n"><b>Prestige</b><small>Environ 3h</small></span>
+              <span class="opt-p">119 €</span>
             </label>
           </div>
-        </div>
+        </fieldset>
 
-        <div class="step-panel" data-step="2" hidden>
-          <div class="step-title">Étape 2 — Options</div>
-          <p class="options-intro">Cochez ce qui correspond à votre véhicule.</p>
-          <div class="options-list">
-            <label class="option-row">
-              <div>
-                <b>Véhicule 7 places</b>
-                <span class="option-sub">Supplément pour les grands véhicules</span>
-              </div>
-              <div class="option-right">
-                <span class="option-price">+15 €</span>
-                <input type="checkbox" id="opt-places7" data-option="places7">
-                <span class="option-box"></span>
-              </div>
+        <fieldset>
+          <legend><span class="n">2</span>Options</legend>
+          <div class="opts2">
+            <label class="opt2">
+              <input type="checkbox" id="opt-places7" data-option="places7">
+              <span class="o-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <span class="o-body"><span class="o-tl"><span class="o-t">Véhicule 7 places</span></span><span class="o-d">Grands véhicules</span></span>
+              <span class="o-side">
+                <span class="o-p">+15 €</span>
+                <span class="o-btn"><span class="add">Ajouter</span><span class="done">Ajoutée</span><span class="inc">Incluse</span><span class="o-sq"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+              </span>
             </label>
-            <label class="option-row" id="opt-row-poils">
-              <div>
-                <b>Poils d'animaux</b>
-                <span class="option-sub">Traitement spécifique si besoin</span>
-              </div>
-              <div class="option-right">
-                <span class="option-price" id="opt-poils-price">+15 €</span>
-                <span class="option-included" id="opt-poils-included" hidden>Inclus avec Prestige</span>
-                <input type="checkbox" id="opt-poils" data-option="poils">
-                <span class="option-box"></span>
-              </div>
+            <label class="opt2" id="opt-row-poils">
+              <input type="checkbox" id="opt-poils" data-option="poils">
+              <span class="o-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></span>
+              <span class="o-body"><span class="o-tl"><span class="o-t">Poils d'animaux</span><span class="o-b" id="opt-poils-included" hidden>Inclus avec Prestige</span></span><span class="o-d">Traitement spécifique</span></span>
+              <span class="o-side">
+                <span class="o-p" id="opt-poils-price">+15 €</span>
+                <span class="o-btn"><span class="add">Ajouter</span><span class="done">Ajoutée</span><span class="inc">Incluse</span><span class="o-sq"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+              </span>
             </label>
           </div>
-        </div>
+        </fieldset>
 
-        <div class="step-panel" data-step="3" hidden>
-          <div class="step-title">Étape 3 — Véhicule</div>
-          <div class="row2">
-            <div class="field">
-              <label for="f-vehicule">Véhicule (marque / modèle)</label>
+        <fieldset>
+          <legend><span class="n">3</span>Véhicule</legend>
+          <div class="fields">
+            <label class="fld"><span>Marque et modèle</span>
               <div class="autocomplete-wrap">
                 <input id="f-vehicule" name="vehicule" type="text" placeholder="Ex. Peugeot 308" autocomplete="off">
                 <div class="autocomplete-list" id="vehicule-suggest"></div>
               </div>
-            </div>
-            <div class="field">
-              <label for="f-type">Type de véhicule</label>
+            </label>
+            <label class="fld"><span>Type</span>
               <select id="f-type" name="type">
                 <option value="Citadine">Citadine</option>
                 <option value="Berline">Berline</option>
-                <option value="SUV">SUV</option>
+                <option value="SUV" selected>SUV</option>
                 <option value="Sportive">Sportive</option>
                 <option value="Utilitaire léger">Utilitaire léger</option>
-                <option value="Autre">Autre (précisez en message)</option>
+                <option value="Autre">Autre</option>
               </select>
-            </div>
+            </label>
           </div>
-        </div>
+        </fieldset>
+      </form>
 
-        <div class="step-panel" data-step="4" hidden>
-          <div class="step-title">Étape 4 — Choisissez votre créneau</div>
-          <div class="recap-box" id="wiz-recap"></div>
-          <p class="slot-note">Choisissez un créneau parmi mes disponibilités réelles ci-dessous. Le paiement de l'acompte de 10% (sur la formule de base) se fait directement sur cette page pour confirmer votre réservation. Le solde, options comprises, est à régler sur place le jour de l'intervention.</p>
-          <div class="calendly-card">
-            <div id="calendly-embed" style="min-width:280px;height:680px;"></div>
-          </div>
-          <p class="secure-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Paiement 100% sécurisé via Calendly</p>
-        </div>
+      <aside class="recap" aria-live="polite">
+        <p class="recap-t">Récapitulatif</p>
+        <dl>
+          <div><dt id="r-f">Signature</dt><dd id="r-fp">89 €</dd></div>
+          <div id="r-o7" hidden><dt>Véhicule 7 places</dt><dd>+15 €</dd></div>
+          <div id="r-op" hidden><dt>Poils d'animaux</dt><dd id="r-opp">+15 €</dd></div>
+          <div class="tot"><dt>Total TTC</dt><dd id="r-t">89 €</dd></div>
+          <div class="sub"><dt>Acompte en ligne</dt><dd id="r-a">8,90 €</dd></div>
+          <div class="sub"><dt>À régler sur place</dt><dd id="r-s">80,10 €</dd></div>
+        </dl>
+        <button type="button" class="btn btn-grad wide" id="r-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Choisir mon créneau</button>
+        <p class="fine">Le calendrier apparaît ci-dessous avec la formule choisie. Report gratuit jusqu'à 24h avant.</p>
+        <p class="fine">Une question ? <a href="tel:+33608228136">06 08 22 81 36</a></p>
+      </aside>
+    </div>
 
-        <p class="wizard-error" id="wiz-error"></p>
-
-        <div class="wizard-actions">
-          <button type="button" class="btn btn-ghost" id="wiz-back">← Retour</button>
-          <div class="wiz-total"><span>Total TTC</span><strong id="wiz-total-value">—</strong></div>
-          <button type="button" class="btn btn-grad" id="wiz-next">Continuer →</button>
-        </div>
+    <div class="book-calendar" id="book-calendar" hidden>
+      <p class="slot-note">Choisissez un créneau parmi mes disponibilités réelles ci-dessous. Le paiement de l'acompte de 10% (sur la formule de base) se fait directement sur cette page pour confirmer votre réservation. Le solde, options comprises, est à régler sur place le jour de l'intervention.</p>
+      <div class="calendly-card">
+        <div id="calendly-embed" style="min-width:280px;height:680px;"></div>
       </div>
+      <p class="secure-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Paiement 100% sécurisé via Calendly</p>
     </div>
   </div>
 </section>
@@ -1204,17 +1130,12 @@
       var isInt = Math.abs(rounded - Math.round(rounded)) < 0.001;
       return (isInt ? rounded.toFixed(0) : rounded.toFixed(2).replace('.', ',')) + ' €';
     }
-    var totalSteps = 4;
-    var currentStep = 1;
-    var state = { formule: null, options: { places7:false, poils:false } };
     var OPTION_PRICES = { places7: 15, poils: 15 };
+    var state = {
+      formule: (form.querySelector('input[name="formule"]:checked') || {}).value || 'Signature',
+      options: { places7:false, poils:false }
+    };
 
-    var stepper = document.getElementById('wiz-stepper');
-    var panels = form.querySelectorAll('.step-panel');
-    var backBtn = document.getElementById('wiz-back');
-    var nextBtn = document.getElementById('wiz-next');
-    var errorEl = document.getElementById('wiz-error');
-    var recapEl = document.getElementById('wiz-recap');
     var calendlyEl = document.getElementById('calendly-embed');
     var calendlyRetries = 0;
 
@@ -1475,16 +1396,11 @@
     var vehiculeSuggest = document.getElementById('vehicule-suggest');
     if (vehiculeInput && vehiculeSuggest){ setupAutocomplete(vehiculeInput, vehiculeSuggest, VEHICLES, applyVehicleType); }
 
-    var totalValueEl = document.getElementById('wiz-total-value');
     function optionsTotal(){
       var total = 0;
       if (state.options.places7) total += OPTION_PRICES.places7;
       if (state.options.poils && state.formule !== 'Prestige') total += OPTION_PRICES.poils;
       return total;
-    }
-    function updateTotal(){
-      if (!totalValueEl) return;
-      totalValueEl.textContent = state.formule ? formatEuro(PRICE_VALUES[state.formule] + optionsTotal()) : '—';
     }
 
     var poilsRow = document.getElementById('opt-row-poils');
@@ -1508,26 +1424,43 @@
       }
     }
 
+    var recapFormuleEl = document.getElementById('r-f');
+    var recapFormulePriceEl = document.getElementById('r-fp');
+    var recapO7El = document.getElementById('r-o7');
+    var recapOpEl = document.getElementById('r-op');
+    var recapOpPriceEl = document.getElementById('r-opp');
+    var recapTotalEl = document.getElementById('r-t');
+    var recapDepositEl = document.getElementById('r-a');
+    var recapBalanceEl = document.getElementById('r-s');
+
+    function updateRecap(){
+      var base = PRICE_VALUES[state.formule];
+      var total = base + optionsTotal();
+      var deposit = base * 0.10;
+      var balance = total - deposit;
+      recapFormuleEl.textContent = state.formule;
+      recapFormulePriceEl.textContent = formatEuro(base);
+      recapO7El.hidden = !state.options.places7;
+      var showPoils = state.options.poils && state.formule !== 'Prestige';
+      recapOpEl.hidden = !showPoils;
+      if (showPoils) recapOpPriceEl.textContent = formatEuro(OPTION_PRICES.poils);
+      recapTotalEl.textContent = formatEuro(total);
+      recapDepositEl.textContent = formatEuro(deposit);
+      recapBalanceEl.textContent = formatEuro(balance);
+    }
+
     form.querySelectorAll('input[name="formule"]').forEach(function(r){
       r.addEventListener('change', function(){
         state.formule = this.value;
-        form.querySelectorAll('.formule-card').forEach(function(c){ c.classList.remove('selected'); });
-        this.closest('.formule-card').classList.add('selected');
         updatePoilsOptionUI();
-        updateTotal();
-        if (currentStep === 1){
-          setTimeout(function(){
-            currentStep = 2;
-            showStep(currentStep);
-          }, 400);
-        }
+        updateRecap();
       });
     });
 
     document.querySelectorAll('[data-option]').forEach(function(cb){
       cb.addEventListener('change', function(){
         state.options[this.dataset.option] = this.checked;
-        updateTotal();
+        updateRecap();
       });
     });
 
@@ -1539,84 +1472,19 @@
       });
     });
 
-    function updateStepper(){
-      stepper.querySelectorAll('.step-node').forEach(function(node){
-        var n = parseInt(node.dataset.node, 10);
-        node.classList.remove('active', 'done');
-        if (n === currentStep) node.classList.add('active');
-        else if (n < currentStep) node.classList.add('done');
-      });
-    }
-
-    function showStep(n){
-      panels.forEach(function(p){ p.hidden = (parseInt(p.dataset.step, 10) !== n); });
-      backBtn.style.visibility = (n === 1) ? 'hidden' : 'visible';
-      nextBtn.hidden = (n === totalSteps);
-      nextBtn.textContent = (n === totalSteps - 1) ? 'Disponibilités →' : 'Continuer →';
-      if (n === totalSteps){
-        buildRecap();
-        var vehiculeVal = form.querySelector('#f-vehicule').value.trim();
-        var typeVal = form.querySelector('#f-type').value;
-        var vehiculeText = vehiculeVal ? (vehiculeVal + (typeVal ? ' (' + typeVal + ')' : '')) : '';
-        loadCalendlyWidget(CALENDLY_URLS[state.formule] || CALENDLY_URLS.Riviera, vehiculeText);
-      }
-      errorEl.classList.remove('show');
-      updateStepper();
-    }
-
-    stepper.querySelectorAll('.step-node').forEach(function(node){
-      node.addEventListener('click', function(){
-        var n = parseInt(node.dataset.node, 10);
-        if (n < currentStep){
-          currentStep = n;
-          showStep(currentStep);
-        }
-      });
+    var goBtn = document.getElementById('r-go');
+    var calendarBlock = document.getElementById('book-calendar');
+    goBtn.addEventListener('click', function(){
+      var vehiculeVal = form.querySelector('#f-vehicule').value.trim();
+      var typeVal = form.querySelector('#f-type').value;
+      var vehiculeText = vehiculeVal ? (vehiculeVal + (typeVal ? ' (' + typeVal + ')' : '')) : '';
+      loadCalendlyWidget(CALENDLY_URLS[state.formule] || CALENDLY_URLS.Signature, vehiculeText);
+      calendarBlock.hidden = false;
+      calendarBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    function buildRecap(){
-      var vehicule = form.querySelector('#f-vehicule').value.trim();
-      var type = form.querySelector('#f-type').value;
-      var base = state.formule ? PRICE_VALUES[state.formule] : null;
-      var total = base !== null ? base + optionsTotal() : null;
-      var deposit = base !== null ? base * 0.10 : null;
-      var balance = (total !== null && deposit !== null) ? total - deposit : null;
-      var rows = [
-        ['Formule', state.formule ? state.formule + ' — ' + formatEuro(base) : '—'],
-        ['Véhicule', (vehicule || '—') + (type ? ' (' + type + ')' : '')]
-      ];
-      if (state.options.places7) rows.push(['Véhicule 7 places', formatEuro(OPTION_PRICES.places7)]);
-      if (state.options.poils && state.formule !== 'Prestige') rows.push(['Poils d\'animaux', formatEuro(OPTION_PRICES.poils)]);
-      rows.push(['Prix total du lavage', total !== null ? formatEuro(total) : '—']);
-      recapEl.innerHTML = rows.map(function(r){
-        return '<div class="recap-row"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>';
-      }).join('')
-        + '<div class="recap-row recap-highlight"><span>Acompte à régler aujourd\'hui</span><span>' + (deposit ? formatEuro(deposit) : '—') + '</span></div>'
-        + '<p class="recap-note">*Acompte de 10% calculé sur le prix de la formule de base, hors options.</p>'
-        + '<div class="recap-row"><span>Solde à régler sur place</span><span>' + (balance !== null ? formatEuro(balance) : '—') + '</span></div>';
-    }
-
-    function showError(msg){
-      errorEl.textContent = msg;
-      errorEl.classList.add('show');
-    }
-
-    nextBtn.addEventListener('click', function(){
-      if (currentStep === 1 && !state.formule){ showError('Choisissez une formule pour continuer.'); return; }
-      if (currentStep === 3){
-        var vehicule = form.querySelector('#f-vehicule').value.trim();
-        if (!vehicule){ showError('Merci de renseigner le véhicule.'); return; }
-      }
-      currentStep = Math.min(currentStep + 1, totalSteps);
-      showStep(currentStep);
-    });
-
-    backBtn.addEventListener('click', function(){
-      currentStep = Math.max(currentStep - 1, 1);
-      showStep(currentStep);
-    });
-
-    showStep(currentStep);
+    updatePoilsOptionUI();
+    updateRecap();
   })();
 </script>
 
