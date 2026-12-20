@@ -25,11 +25,11 @@
     --text-muted:#D9D9D6;
     --blue:#2FA8D9;
     --gold:#C9A45C;
-    --grad-blue:linear-gradient(135deg,#7FE0FF,#1179A8);
-    --grad-gold:linear-gradient(135deg,#E8C77E,#B9853E);
-    --grad-soft:linear-gradient(135deg,rgba(127,224,255,.16),rgba(232,199,126,.16));
-    --glow-blue:0 8px 22px -6px rgba(47,168,217,.65);
-    --glow-gold:0 8px 22px -6px rgba(201,164,92,.65);
+    --grad-blue:var(--blue);
+    --grad-gold:var(--gold);
+    --grad-soft:rgba(245,245,242,.05);
+    --glow-blue:0 6px 16px -6px rgba(0,0,0,.45);
+    --glow-gold:0 6px 16px -6px rgba(0,0,0,.45);
     --shadow-card:inset 0 1px 0 rgba(255,255,255,.05), 0 2px 8px -2px rgba(0,0,0,.45), 0 20px 44px -24px rgba(0,0,0,.7);
     --shadow-card-hover:inset 0 1px 0 rgba(255,255,255,.08), 0 4px 12px -2px rgba(0,0,0,.5), 0 26px 52px -20px rgba(0,0,0,.75);
     --shadow-chip:inset 0 1px 0 rgba(255,255,255,.14), 0 4px 12px -5px rgba(0,0,0,.5);
@@ -127,7 +127,7 @@
     box-shadow:0 14px 30px -10px rgba(47,168,217,.8), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 2px rgba(0,0,0,.12);
   }
   .btn-grad:active{filter:brightness(1.02);}
-  .btn-grad.small{padding:11px 20px;font-size:13.5px;}
+  .btn-grad.small, .btn-ghost.small{padding:11px 20px;font-size:13.5px;}
   .btn-ghost{border-color:var(--border);color:var(--text);background:transparent;}
   .btn-ghost:hover{border-color:var(--blue);background:rgba(47,168,217,.08);transform:translateY(-1px);}
   .btn-text{color:var(--text-muted);text-decoration:none;font-weight:700;font-size:14.5px;display:inline-flex;gap:7px;align-items:center;padding:15px 4px;}
@@ -142,13 +142,6 @@
       repeating-linear-gradient(90deg, rgba(245,245,242,.035) 0 1px, transparent 1px 62px),
       var(--bg);
   }
-  .hero::before{
-    content:"";position:absolute;top:-30%;left:-15%;width:70%;height:80%;pointer-events:none;
-    background:radial-gradient(circle, rgba(47,168,217,.35), transparent 65%);
-    animation:heroGlowBreathe 4.5s ease-in-out infinite;
-  }
-  @keyframes heroGlowBreathe{0%,100%{opacity:.55;transform:scale(.92);}50%{opacity:1;transform:scale(1.08);}}
-  @media (prefers-reduced-motion:reduce){ .hero::before{animation:none;opacity:.8;} }
   .hero .wrap{position:relative;}
   .hero-grid{display:grid;gap:32px;align-items:center;margin-top:6px;}
   .hero h1{
@@ -158,12 +151,8 @@
   }
   .hero h1 .grad{
     display:block;
-    background:linear-gradient(110deg,#B9853E 15%,#F5DFA0 32%,#FFF0C2 42%,#F5DFA0 52%,#B9853E 70%);
-    background-size:260% 100%;
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    animation:shimmer 7s ease-in-out infinite alternate;
+    color:var(--gold);
   }
-  @keyframes shimmer{0%{background-position:160% 0;}100%{background-position:-20% 0;}}
   .hero p.lead{font-size:17px;margin-top:26px;max-width:48ch;}
   .hero-actions{display:flex;flex-wrap:wrap;gap:18px;margin-top:38px;align-items:center;}
 
@@ -186,6 +175,26 @@
   .head{max-width:640px;margin-bottom:30px;}
   .head h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,4vw,42px);margin-top:16px;line-height:1;}
   .head p{margin-top:16px;font-size:15.5px;}
+  .head.row{max-width:none;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;}
+  .head.row > div{max-width:640px;}
+
+  /* avis clients */
+  .reviews-carousel{position:relative;}
+  .reviews-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding-bottom:4px;}
+  .reviews-grid::-webkit-scrollbar{display:none;}
+  .review-card{scroll-snap-align:start;flex:0 0 280px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-card);}
+  @media (min-width:540px){ .review-card{flex-basis:300px;} }
+  .reviews-nav{display:flex;gap:10px;margin-top:16px;justify-content:center;}
+  .reviews-nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s ease,color .15s ease;flex:none;}
+  .reviews-nav-btn:hover{border-color:var(--blue);color:var(--blue);}
+  .reviews-nav-btn svg{width:18px;height:18px;}
+  .reviews-nav-btn:disabled{opacity:.35;cursor:default;}
+  .reviews-nav-btn:disabled:hover{border-color:var(--border);color:var(--text);}
+  .review-stars{display:flex;gap:2px;color:var(--gold);}
+  .review-stars svg{width:14px;height:14px;}
+  .review-card blockquote{margin:0;font-size:14px;line-height:1.6;color:var(--text);flex:1;}
+  .review-card figcaption{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--text-muted);}
+  .review-card figcaption b{color:var(--text);font-weight:700;}
 
   /* resultats avant/apres */
   .ba-slider{margin-top:6px;max-width:720px;margin-inline:auto;}
@@ -204,7 +213,7 @@
   .ba-tag-before{left:12px;}
   .ba-tag-after{right:12px;color:#7fd9a4;}
   .ba-handle{position:absolute;top:0;bottom:0;left:50%;width:0;z-index:4;transform:translateX(-50%);pointer-events:none;}
-  .ba-handle::before{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:linear-gradient(180deg,#7FE0FF,#F0C878);transform:translateX(-1px);}
+  .ba-handle::before{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--blue);transform:translateX(-1px);}
   .ba-handle-grip{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--grad-blue);box-shadow:var(--glow-blue), 0 0 0 4px rgba(5,6,7,.45);display:flex;align-items:center;justify-content:center;color:#050607;}
   .ba-handle-grip svg{width:18px;height:18px;}
   .ba-thumbs{display:flex;gap:14px;margin-top:20px;overflow-x:auto;padding-bottom:4px;max-width:720px;margin-inline:auto;justify-content:center;}
@@ -248,8 +257,8 @@
     opacity:0;transition:opacity .3s ease;
   }
   .plan:hover::after{opacity:1;}
-  .plan.popular{border-color:rgba(47,168,217,.55);box-shadow:var(--shadow-card), 0 0 0 1px rgba(47,168,217,.12), 0 0 32px -18px rgba(47,168,217,.7);}
-  .plan.popular:hover{box-shadow:var(--shadow-card-hover), 0 0 0 1px rgba(47,168,217,.16), 0 0 40px -16px rgba(47,168,217,.8);}
+  .plan.popular{border-color:rgba(47,168,217,.55);box-shadow:var(--shadow-card);}
+  .plan.popular:hover{box-shadow:var(--shadow-card-hover);}
   .plan.featured{
     border-color:rgba(201,164,92,.55);
     box-shadow:var(--shadow-card), 0 0 0 1px rgba(201,164,92,.12), 0 0 32px -18px rgba(201,164,92,.7);
@@ -265,11 +274,8 @@
   .plan-badge.badge-gold{background:var(--grad-gold);color:#050607;box-shadow:var(--glow-gold), inset 0 1px 0 rgba(255,255,255,.45);}
   .plan-name{font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,3vw,30px);letter-spacing:.015em;line-height:1;}
   .plan-sub{font-size:12.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-top:6px;}
-  .plan-price{font-family:var(--display);font-size:30px;color:#7FE0FF;align-self:flex-start;animation:priceGlowBlue 3.4s ease-in-out infinite;}
-  .plan.featured .plan-price{color:#F0C878;animation:priceGlowGold 3.4s ease-in-out infinite;}
-  @keyframes priceGlowBlue{0%,100%{text-shadow:0 0 8px rgba(127,224,255,.16);}50%{text-shadow:0 0 13px rgba(127,224,255,.32);}}
-  @keyframes priceGlowGold{0%,100%{text-shadow:0 0 8px rgba(240,200,120,.16);}50%{text-shadow:0 0 13px rgba(240,200,120,.32);}}
-  @media (prefers-reduced-motion:reduce){ .plan-price{animation:none;text-shadow:0 0 14px rgba(127,224,255,.18);} .plan.featured .plan-price{text-shadow:0 0 14px rgba(240,200,120,.2);} }
+  .plan-price{font-family:var(--display);font-size:30px;color:var(--blue);align-self:flex-start;}
+  .plan.featured .plan-price{color:var(--gold);}
   .plan-price .price-unit{font-family:var(--sans);font-size:13px;color:var(--text-muted);font-weight:700;text-transform:none;text-shadow:none;}
   .plan-included-wrap{background:rgba(63,174,114,.12);border:1px solid rgba(63,174,114,.4);border-radius:999px;transition:border-radius .2s ease;}
   .plan-included-wrap.open{border-radius:14px;}
@@ -289,6 +295,17 @@
   .plan li svg{width:17px;height:17px;flex:none;color:var(--blue);}
   .plan-plus{font-family:var(--sans);font-weight:800;font-size:14px;line-height:1;color:#7fd9a4;flex:none;align-self:center;}
   .plan-note{font-size:12.5px;color:var(--text-muted);font-style:italic;}
+
+  .club-savings{background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px;}
+  .club-savings-row{display:flex;align-items:center;justify-content:space-between;font-size:16px;color:var(--text-muted);}
+  .club-savings-count{font-family:var(--sans);font-weight:800;font-size:22px;color:var(--text);}
+  .club-savings input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;background:rgba(255,255,255,.16);outline:none;margin:2px 0;}
+  .club-savings input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:32px;height:32px;border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+  .club-savings input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#fff;border:none;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+  .club-savings-result{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--border);}
+  .club-savings-result span:first-child{font-size:16px;color:var(--text-muted);}
+  .club-savings-amount{font-family:var(--sans);font-weight:800;font-size:28px;color:var(--text);}
+  .club-savings-note{font-size:13.5px;color:var(--text-muted);margin-top:-8px;line-height:1.5;}
   .plan > a.btn{margin-top:auto;}
 
   /* fidélité */
@@ -317,7 +334,6 @@
   .referral-icon{width:32px;height:32px;border-radius:10px;background:var(--grad-soft);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow-chip);display:flex;align-items:center;justify-content:center;color:var(--blue);margin-bottom:4px;}
   .referral-card-gold .referral-icon{color:var(--gold);}
   .referral-icon svg{width:16px;height:16px;}
-  .referral-icon{font-size:16px;}
   .referral-card b{font-family:var(--display);text-transform:uppercase;font-size:14.5px;letter-spacing:.04em;color:var(--text-muted);}
   .referral-amount{font-family:var(--display);font-size:26px;color:#7FE0FF;line-height:1;}
   .referral-card-gold .referral-amount{color:#F0C878;}
@@ -468,9 +484,8 @@
   .formule-meta svg{width:15px;height:15px;color:var(--blue);flex:none;}
 
   .formule-bottom{display:flex;align-items:center;justify-content:space-between;}
-  .formule-price{font-family:var(--display);font-size:36px;color:#7FE0FF;font-weight:400;animation:priceGlowBlue 3.4s ease-in-out infinite;}
-  .formule-price-gold{color:#F0C878;animation:priceGlowGold 3.4s ease-in-out infinite;}
-  @media (prefers-reduced-motion:reduce){ .formule-price{animation:none;} }
+  .formule-price{font-family:var(--display);font-size:36px;color:var(--blue);font-weight:400;}
+  .formule-price-gold{color:var(--gold);}
 
   .formule-price .price-unit{font-family:var(--sans);font-size:13px;color:var(--text-muted);font-weight:700;text-transform:none;text-shadow:none;}
   .formule-card .plan-included-wrap{align-self:flex-start;max-width:100%;}
@@ -581,6 +596,7 @@
       <li><a href="#tarifs">Formules</a></li>
       <li><a href="#club">Abonnement mensuel</a></li>
       <li><a href="#resultats">Résultats</a></li>
+      <li><a href="#avis">Avis</a></li>
       <li><a href="#fidelite">Fidélité</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -595,6 +611,7 @@
       <li><a href="#tarifs">Formules</a></li>
       <li><a href="#club">Abonnement mensuel</a></li>
       <li><a href="#resultats">Résultats</a></li>
+      <li><a href="#avis">Avis</a></li>
       <li><a href="#fidelite">Fidélité</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -706,7 +723,93 @@
   </div>
 </section>
 
-<section class="trust" id="avis">
+<section class="reviews" id="avis">
+  <div class="wrap">
+    <div class="head row" data-reveal>
+      <div>
+        <p class="eyebrow">Avis clients</p>
+        <h2>Ils nous ont fait confiance</h2>
+        <p>Avis publiés sur la fiche Google de RaphWash.</p>
+      </div>
+      <a class="btn btn-ghost small" href="https://maps.google.com/?cid=11468624083968811113" target="_blank" rel="noopener">Lire les 22 avis sur Google &rarr;</a>
+    </div>
+    <div class="reviews-carousel">
+    <div class="reviews-grid" id="reviews-grid" data-reveal>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>Je recommande vivement Rapha&euml;l de RaphWash&nbsp;! Nettoyage int&eacute;rieur impeccable&nbsp;: s&eacute;rieux, ponctuel et attentif aux moindres d&eacute;tails. Ma voiture est comme neuve. Apr&egrave;s une exp&eacute;rience pareille, je prends l'abonnement sans h&eacute;siter.</blockquote>
+        <figcaption><b>Cyrille H.</b><span>D&eacute;cembre 2026</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>Sinc&egrave;rement je peux vous dire que notre voiture est vraiment vraiment tr&egrave;s tr&egrave;s propre comme au 1er jour&nbsp;: nous avions oubli&eacute; qu'il &eacute;tait si agr&eacute;able de s'assoir dans une voiture aussi clean. Merci beaucoup Raph pour votre s&eacute;rieux et m&eacute;ticulosit&eacute;</blockquote>
+        <figcaption><b>Pierre K.</b><span>D&eacute;cembre 2026</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>Une tr&egrave;s belle exp&eacute;rience avec RaphWash. Travail minutieux, soign&eacute; et r&eacute;alis&eacute; avec beaucoup de professionnalisme. Ma voiture a retrouv&eacute; tout son &eacute;clat. Le service &agrave; domicile est un vrai plus, je recommande vivement&nbsp;!</blockquote>
+        <figcaption><b>Charlotte</b><span>Octobre 2026</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>Un grand merci &agrave; RaphWash pour son professionnalisme. Rapha&euml;l a &eacute;t&eacute; tr&egrave;s pro, le r&eacute;sultat est impeccable. Je recommande &agrave; 100%</blockquote>
+        <figcaption><b>Olivier P.</b><span>D&eacute;cembre 2026</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>Une prestation r&eacute;alis&eacute;e parfaite &agrave; la hauteur de ma demande, j'ai confi&eacute; ma voiture &agrave; Rapha&euml;l pour un nettoyage int&eacute;rieur, et je suis vraiment satisfait du r&eacute;sultat. La voiture est nickel et le service est au top. Merci beaucoup pour son s&eacute;rieux et sa ponctualit&eacute;</blockquote>
+        <figcaption><b>Ilan Pottie</b><span>D&eacute;cembre 2026</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>Tr&egrave;s bon travail dans le respect des d&eacute;lais et du devis.</blockquote>
+        <figcaption><b>Philippe Delorme</b><span>D&eacute;cembre 2026</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>Tr&egrave;s satisfait du travail de Raphael sur ma golf GTI de 1989. Je recommande fortement et je ferai appel &agrave; ses services a nouveau.</blockquote>
+        <figcaption><b>Allan Martel</b><span>D&eacute;cembre 2026</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>J'esp&egrave;re que RaphWash deviendra LA r&eacute;f&eacute;rence en mati&egrave;re de nettoyage de voitures sur la zone de l'Est-Var. Rapha&euml;l est excellent, m&eacute;thodique, rigoureux, perfectionniste et le r&eacute;sultat est vraiment impeccable. Merci.</blockquote>
+        <figcaption><b>Tancr&egrave;de Barale</b><span>Octobre 2026</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>Service top et grande r&eacute;activit&eacute;&nbsp;!</blockquote>
+        <figcaption><b>Arthur E.</b><span>Octobre 2026</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>Un service au top&nbsp;! Nettoyage soign&eacute;, voiture impeccable et professionnalisme au rendez-vous. Je recommande &agrave; 100&nbsp;%&nbsp;!</blockquote>
+        <figcaption><b>Briquet Agathe</b><span>Octobre 2026</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>Une tr&egrave;s belle prestation&nbsp;! Ma voiture est comme neuve. Raphael est tr&egrave;s m&eacute;ticuleux. Je recommande&nbsp;!</blockquote>
+        <figcaption><b>Florence Lenne</b><span>Novembre 2026</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>Je recommande les services de RaphWash &agrave; 100%. R&eacute;actif, disponible, minutieux et efficace, Rapha&euml;l ma&icirc;trise son sujet et les prestations sont haut de gamme&nbsp;! Le service &agrave; domicile est un r&eacute;el plus.</blockquote>
+        <figcaption><b>Guillaume Lebeau</b><span>Novembre 2026</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="review-stars" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+        <blockquote>Excellent travail sur ma Porsche 911&nbsp;! Un soin particulier apport&eacute; &agrave; cette voiture de collection, avec minutie et passion. Service &agrave; domicile au top, je recommande les services de Rapha&euml;l sans h&eacute;siter et lui souhaite beaucoup de r&eacute;ussite pour la suite&nbsp;!</blockquote>
+        <figcaption><b>Lawrence Wharmby</b><span>Octobre 2026</span></figcaption>
+      </figure>
+    </div>
+    <div class="reviews-nav">
+      <button type="button" class="reviews-nav-btn" id="reviews-prev" aria-label="Avis précédents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button type="button" class="reviews-nav-btn" id="reviews-next" aria-label="Avis suivants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="pourquoi">
   <div class="wrap">
     <div class="head" data-reveal>
       <p class="eyebrow">Pourquoi RaphWash</p>
@@ -837,6 +940,20 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2"/><path d="M6 10v8.5a1 1 0 0 0 1 1h3.5v-5.5h3v5.5H17a1 1 0 0 0 1-1V10"/></svg>Intervention à domicile, sans frais de déplacement</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8 8 0 1 0 6.3 17.7"/><polyline points="20 5 20 11 14 11"/></svg>Engagement 3 mois, résiliable ensuite sans frais</li>
         </ul>
+
+        <div class="club-savings">
+          <div class="club-savings-row">
+            <span>Passages par an</span>
+            <span class="club-savings-count" id="club-count">6</span>
+          </div>
+          <input type="range" id="club-slider" min="1" max="12" step="1" value="6" aria-label="Nombre de passages par an">
+          <div class="club-savings-result">
+            <span>Économie avec le Club</span>
+            <span class="club-savings-amount"><b id="club-amount">84</b> €</span>
+          </div>
+          <p class="club-savings-note">Par rapport à une Signature ponctuelle à 89&nbsp;€.</p>
+        </div>
+
         <p class="plan-note">*Remise incluse par rapport au tarif ponctuel de la formule Signature (89€).</p>
         <a href="#contact" class="btn btn-grad">Rejoindre le Club</a>
       </div>
@@ -853,13 +970,13 @@
     </div>
     <div class="referral-grid" data-reveal>
       <div class="referral-card">
-        <div class="referral-icon">🏆</div>
+        <div class="referral-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <b>Vous, le parrain</b>
         <div class="referral-amount">-10 €</div>
         <p>sur votre prochaine prestation, dès que votre filleul a réservé la sienne.</p>
       </div>
       <div class="referral-card referral-card-gold">
-        <div class="referral-icon">🌟</div>
+        <div class="referral-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8"/><path d="M16.5 8a2.5 2.5 0 0 0 0-5C14 3 12 8 12 8"/></svg></div>
         <b>Votre filleul</b>
         <div class="referral-amount">-10 €</div>
         <p>sur sa première prestation, en mentionnant votre nom lors de sa réservation.</p>
@@ -1904,5 +2021,50 @@
   })();
 </script>
 
+<script>
+  (function(){
+    var slider = document.getElementById('club-slider');
+    if (!slider) return;
+    var countEl = document.getElementById('club-count');
+    var amountEl = document.getElementById('club-amount');
+    var PRICE_PONCTUEL = 89;
+    var PRICE_CLUB = 75;
+    function update(){
+      var n = parseInt(slider.value, 10);
+      countEl.textContent = n;
+      amountEl.textContent = n * (PRICE_PONCTUEL - PRICE_CLUB);
+      var pct = (n - slider.min) / (slider.max - slider.min) * 100;
+      slider.style.background = 'linear-gradient(to right, var(--blue) ' + pct + '%, rgba(255,255,255,.12) ' + pct + '%)';
+    }
+    slider.addEventListener('input', update);
+    update();
+  })();
+</script>
+
+<script>
+  (function(){
+    var grid = document.getElementById('reviews-grid');
+    var prevBtn = document.getElementById('reviews-prev');
+    var nextBtn = document.getElementById('reviews-next');
+    if (!grid || !prevBtn || !nextBtn) return;
+    function cardStep(){
+      var card = grid.querySelector('.review-card');
+      if (!card) return 300;
+      var style = getComputedStyle(grid);
+      var gap = parseFloat(style.columnGap || style.gap || '16');
+      return card.getBoundingClientRect().width + gap;
+    }
+    function updateButtons(){
+      var maxScroll = grid.scrollWidth - grid.clientWidth - 2;
+      prevBtn.disabled = grid.scrollLeft <= 2;
+      nextBtn.disabled = grid.scrollLeft >= maxScroll;
+    }
+    prevBtn.addEventListener('click', function(){ grid.scrollBy({ left: -cardStep(), behavior: 'smooth' }); });
+    nextBtn.addEventListener('click', function(){ grid.scrollBy({ left: cardStep(), behavior: 'smooth' }); });
+    grid.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
+  })();
+</script>
 
 </body></html>
