@@ -66,15 +66,12 @@
   @media (max-width:640px){ section{padding-block:40px;} }
 
   .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;
+    display:inline-flex;align-items:flex-start;gap:8px;padding:6px 12px;border-radius:10px;
     background:rgba(255,255,255,.05);border:1px solid var(--border);
     font-size:12px;letter-spacing:.08em;text-transform:uppercase;
     color:var(--text-muted);font-weight:600;margin-bottom:20px;
   }
   .eyebrow i{display:block;width:6px;height:6px;border-radius:50%;background:var(--blue);flex:none;}
-  .hero-eyebrow{background:none;border:none;padding:0;margin-bottom:0;justify-content:flex-start;text-align:left;font-size:15px;letter-spacing:.1em;}
-  .eyebrow-break{display:none;}
-  @media (max-width:480px){ .eyebrow-break{display:inline;} }
 
   /* header */
   header{
@@ -177,13 +174,13 @@
     color:var(--gold);
   }
   .hero .wrap{text-align:center;}
-  .hero-eyebrow{justify-content:center;text-align:center;margin-inline:auto;}
   .hero p.lead{font-size:18px;margin-top:26px;max-width:48ch;margin-inline:auto;}
   .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:38px;align-items:center;}
   @media (max-width:640px){
     .hero p.lead{font-size:17px;}
     .hero-actions{flex-direction:column;align-items:stretch;}
     .hero-actions .btn{width:100%;}
+    .hero .eyebrow{font-size:9.5px;letter-spacing:.04em;}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -632,7 +629,7 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow hero-eyebrow">Nettoyage intérieur automobile à domicile<br class="eyebrow-break"> à Saint-Raphaël, Fréjus et Sainte-Maxime</p>
+        <p class="eyebrow"><i></i>Nettoyage intérieur automobile à domicile à Saint-Raphaël, Fréjus et Sainte-Maxime</p>
         <h1>Plus qu'un lavage,<span class="grad">une attention</span></h1>
         <p class="lead">RaphWash se d&eacute;place jusqu'&agrave; vous autour de Saint-Rapha&euml;l et nettoie si&egrave;ges, moquettes, cuir et plastiques avec un produit adapt&eacute; &agrave; chaque mati&egrave;re.</p>
         <div class="hero-actions">
