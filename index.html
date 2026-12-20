@@ -187,10 +187,11 @@
 
   /* avis clients */
   .reviews-carousel{position:relative;}
-  .reviews-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding-bottom:4px;}
+  .reviews-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding-bottom:4px;}
   .reviews-grid::-webkit-scrollbar{display:none;}
-  .review-card{scroll-snap-align:center;flex:0 0 100%;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-card);}
-  @media (min-width:540px){ .review-card{flex-basis:300px;} }
+  .review-card{scroll-snap-align:center;flex:0 0 auto;width:100%;margin-right:16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-card);}
+  .review-card:last-child{margin-right:0;}
+  @media (min-width:540px){ .review-card{width:300px;} }
   .reviews-nav{display:flex;gap:10px;margin-top:16px;justify-content:center;}
   .reviews-nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s ease,color .15s ease;flex:none;}
   .reviews-nav-btn:hover{border-color:var(--blue);color:var(--blue);}
@@ -2055,9 +2056,8 @@
     function cardStep(){
       var card = grid.querySelector('.review-card');
       if (!card) return 300;
-      var style = getComputedStyle(grid);
-      var gap = parseFloat(style.columnGap || style.gap || '16');
-      return card.getBoundingClientRect().width + gap;
+      var marginRight = parseFloat(getComputedStyle(card).marginRight || '16');
+      return card.getBoundingClientRect().width + marginRight;
     }
     function updateButtons(){
       var maxScroll = grid.scrollWidth - grid.clientWidth - 2;
