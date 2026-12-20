@@ -259,15 +259,15 @@
   @media (min-width:640px){ .svc-grid{grid-template-columns:repeat(2,1fr);} }
   @media (min-width:980px){ .svc-grid{grid-template-columns:repeat(3,1fr);} }
   .svc{
-    background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;
-    display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:3px;align-items:start;
+    background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;
+    display:flex;gap:14px;align-items:flex-start;
     box-shadow:var(--shadow-card);transition:border-color .2s ease, box-shadow .3s var(--ease-lift), transform .3s var(--ease-lift);
   }
   .svc:hover{border-color:var(--blue);box-shadow:var(--shadow-card-hover);transform:translateY(-3px);}
-  .svc-icon{grid-row:1 / span 2;width:36px;height:36px;border-radius:10px;background:var(--grad-soft);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow-chip);display:flex;align-items:center;justify-content:center;flex:none;}
-  .svc svg{width:18px;height:18px;color:var(--blue);}
-  .svc h3{grid-column:2;font-size:15px;font-weight:800;font-family:var(--sans);align-self:center;}
-  .svc p{grid-column:2;font-size:13px;}
+  .svc-icon{flex:none;margin-top:2px;}
+  .svc svg{width:20px;height:20px;color:var(--blue);}
+  .svc h3{font-size:16px;font-weight:600;font-family:var(--sans);margin-bottom:4px;}
+  .svc p{font-size:14.5px;color:var(--text-muted);}
 
   /* pricing */
   .plans{display:grid;gap:22px;grid-template-columns:1fr;}
@@ -990,19 +990,19 @@
     </div>
     <div class="svc-grid" data-reveal>
       <div class="svc">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/></svg></div>
-        <h3>Produits professionnels</h3>
-        <p>Chaque matière, tissu, cuir, plastique, reçoit un produit adapté, jamais un traitement générique.</p>
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></div>
+        <div><h3>Produits professionnels</h3>
+        <p>Chaque matière reçoit un produit adapté, jamais un traitement générique.</p></div>
       </div>
       <div class="svc">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-        <h3>Ponctualité</h3>
-        <p>Un créneau réservé, une durée annoncée à l'avance et respectée sur place.</p>
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/></svg></div>
+        <div><h3>Ponctualité</h3>
+        <p>Un créneau réservé, une durée annoncée et respectée sur place.</p></div>
       </div>
       <div class="svc">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <h3>Transparence des tarifs</h3>
-        <p>Un devis clair avant intervention, sans supplément surprise à l'arrivée.</p>
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></div>
+        <div><h3>Prix fixe</h3>
+        <p>Le prix est connu avant de réserver, sans supplément à l'arrivée.</p></div>
       </div>
     </div>
   </div>
