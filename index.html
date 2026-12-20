@@ -340,47 +340,19 @@
 
   /* zone */
   .zone{border-top:1px solid var(--border);}
-  .zone-grid{display:grid;gap:34px;margin-top:26px;}
-  @media (min-width:640px){ .zone-grid{grid-template-columns:1.15fr .85fr;align-items:start;} }
   .split-grid{display:grid;gap:40px;}
   @media (min-width:760px){ .split-grid{grid-template-columns:1fr 1fr;align-items:start;} }
-  .zone-infocard{width:100%;max-width:400px;margin-inline:auto;border:1px solid var(--border);background:var(--surface);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-card);}
-  .zone-infocard-head{display:flex;align-items:center;gap:12px;}
-  .zone-infocard-icon{width:44px;height:44px;border-radius:12px;background:var(--grad-soft);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow-chip);display:flex;align-items:center;justify-content:center;flex:none;}
-  .zone-infocard-icon svg{width:22px;height:22px;color:var(--blue);}
-  .zone-infocard-head b{font-family:var(--display);text-transform:uppercase;font-size:17px;letter-spacing:.01em;display:block;}
-  .zone-infocard-head span{font-size:12.5px;color:var(--text-muted);}
-  .zone-stat-row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;border-top:1px solid var(--border);padding-top:14px;}
-  .zone-stat-row:first-of-type{border-top:none;padding-top:0;}
-  .zone-stat-row span:first-child{color:var(--text-muted);}
-  .zone-stat-row span:last-child{font-weight:700;text-align:right;}
-  .zone-list{display:flex;flex-direction:column;gap:16px;margin-top:24px;}
-  .zone-item{display:flex;gap:14px;align-items:center;}
-  .zone-item svg{width:18px;height:18px;color:var(--blue);flex:none;}
-  .zone-item p{font-size:14.5px;}
-
-  /* zone communes directory */
-  .zc{margin-top:0;}
-  .zc-coverage{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px;box-shadow:var(--shadow-card);}
-  .zc-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
-  .zc-stat{flex:1;min-width:150px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
-  .zc-stat b{display:block;font-family:var(--display);font-size:26px;font-variant-numeric:tabular-nums;}
-  .zc-stat.km b{color:#7FE0FF;}
-  .zc-stat.count b{color:#F0C878;}
-  .zc-stat.free b{color:#5FD8B8;}
-  .zc-stat span{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;}
-  .zc-foot{margin-top:14px;font-size:11.5px;color:var(--text-muted);font-style:italic;}
-  .zc-towns{margin-top:16px;}
-  .zc-town-row{display:flex;gap:12px;font-size:12.5px;line-height:1.55;padding:8px 0;border-top:1px solid var(--border);}
-  .zc-town-row:first-child{border-top:none;padding-top:0;}
-  .zc-town-tag{flex:none;width:118px;font-weight:800;text-transform:uppercase;font-size:10.5px;letter-spacing:.03em;padding-top:1px;}
-  .zc-town-tag.core{color:#F0C878;}
-  .zc-town-tag.coast{color:#7FE0FF;}
-  .zc-town-tag.inland{color:#5FD8B8;}
-  .zc-town-tag.exception{color:var(--text-muted);}
-  .zc-town-names{color:var(--text-muted);}
-  .zc-town-names b{color:var(--text);font-weight:700;}
-  @media (max-width:480px){ .zc-town-row{flex-direction:column;gap:2px;} .zc-town-tag{width:auto;} }
+  .zone .wrap{text-align:center;}
+  .zone .head{max-width:620px;margin-inline:auto;}
+  .zone-sub{margin-top:14px;font-size:16.5px;color:var(--text-muted);max-width:580px;margin-left:auto;margin-right:auto;}
+  .zone-marquee{display:flex;overflow:hidden;margin:40px 0 16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+  .zone-marquee ul{display:flex;gap:12px;padding:0 12px 0 0;margin:0;list-style:none;flex:none;animation:zone-scroll 42s linear infinite;}
+  .zone-marquee:hover ul{animation-play-state:paused;}
+  .zone-marquee li{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:13.5px;font-weight:600;white-space:nowrap;}
+  .zone-marquee li svg{width:16px;height:16px;color:var(--blue);flex:none;}
+  .zone-fine{font-size:12px;color:var(--text-muted);}
+  @keyframes zone-scroll{to{transform:translateX(-100%);}}
+  @media (prefers-reduced-motion:reduce){ .zone-marquee ul{animation:none;} }
 
 
   /* trust */
@@ -747,61 +719,44 @@
   <div class="wrap" data-reveal>
     <div class="head">
       <p class="eyebrow">Zone d'intervention</p>
-      <h2>On vient à vous, dans un rayon de 25 km autour de Saint-Raphaël</h2>
+      <h2>On vient chez vous, jusqu'à 25 km autour de Saint-Raphaël</h2>
+      <p class="zone-sub">14 communes, d&eacute;placement &agrave; 0&nbsp;&euro;, cr&eacute;neaux en semaine et le week-end. Il suffit d'une prise &eacute;lectrique &agrave; proximit&eacute;.</p>
     </div>
-    <div style="max-width:640px;">
-      <div class="zone-list">
-        <div class="zone-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-          <p>Précisez votre adresse complète (numéro, rue, ville, code postal) lors de votre réservation sur Calendly.</p>
-        </div>
-        <div class="zone-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-          <p>Créneaux en semaine et le week-end, sur rendez-vous.</p>
-        </div>
-        <div class="zone-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-7h14l2 7"/><path d="M5 13h14v5H5z"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/></svg>
-          <p>Un point d'accès à l'électricité à proximité suffit, le reste du matériel est fourni.</p>
-        </div>
-      </div>
+    <div class="zone-marquee" aria-label="Communes desservies">
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Saint-Rapha&euml;l</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Fr&eacute;jus</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Boulouris</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Agay</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Le Dramont</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Puget-sur-Argens</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Roquebrune-sur-Argens</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Les Issambres</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sainte-Maxime</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Les Adrets-de-l'Esterel</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bagnols-en-For&ecirc;t</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Le Muy</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>La Motte</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Draguignan</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Saint-Rapha&euml;l</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Fr&eacute;jus</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Boulouris</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Agay</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Le Dramont</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Puget-sur-Argens</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Roquebrune-sur-Argens</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Les Issambres</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sainte-Maxime</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Les Adrets-de-l'Esterel</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bagnols-en-For&ecirc;t</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Le Muy</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>La Motte</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Draguignan</li>
+      </ul>
     </div>
-
-    <div class="zc" id="communes">
-      <div class="zc-coverage">
-        <h3 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(18px,2.6vw,24px);margin:0;">Couverture &amp; déplacement autour de Saint-Raphaël</h3>
-        <p style="font-size:14px;color:var(--text-muted);margin-top:10px;max-width:64ch;">RaphWash intervient sur un ensemble de 14 communes situées dans un rayon de 25&nbsp;km.</p>
-        <div class="zc-stats">
-          <div class="zc-stat count">
-            <b>14</b>
-            <span>Communes desservies</span>
-          </div>
-          <div class="zc-stat km"><b>~25 km</b><span>Rayon couvert</span></div>
-          <div class="zc-stat free"><b>0 €</b><span>Frais de déplacement</span></div>
-        </div>
-        <div class="zc-towns">
-          <div class="zc-town-row">
-            <div class="zc-town-tag core">Cœur de zone</div>
-            <div class="zc-town-names"><b>Saint-Raphaël</b>, Fréjus, Boulouris, Agay, Le Dramont</div>
-          </div>
-          <div class="zc-town-row">
-            <div class="zc-town-tag coast">Côtière</div>
-            <div class="zc-town-names">Puget-sur-Argens, Roquebrune-sur-Argens, Les Issambres, Sainte-Maxime</div>
-          </div>
-          <div class="zc-town-row">
-            <div class="zc-town-tag inland">Intérieur</div>
-            <div class="zc-town-names">Les Adrets-de-l'Esterel, Bagnols-en-Forêt, Le Muy, La Motte</div>
-          </div>
-          <div class="zc-town-row">
-            <div class="zc-town-tag exception">Exception</div>
-            <div class="zc-town-names">Draguignan (~28 km)</div>
-          </div>
-        </div>
-        <a href="#tarifs" class="btn btn-grad small" style="margin-top:18px;">Voir les formules et réserver &rarr;</a>
-      </div>
-
-      <p class="zc-foot">Rayon à vol d'oiseau (pas les trajets routiers réels).</p>
-    </div>
-  </div>
+    <p class="zone-fine">Rayon &agrave; vol d'oiseau. Draguignan, &agrave; environ 28&nbsp;km, sur demande.</p>
   </div>
 </section>
 
