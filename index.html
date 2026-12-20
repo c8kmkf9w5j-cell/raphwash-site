@@ -2062,7 +2062,9 @@
     }
     function goTo(i){
       current = Math.max(0, Math.min(cards.length - 1, i));
-      cards[current].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      var card = cards[current];
+      var target = card.offsetLeft - (grid.clientWidth - card.offsetWidth) / 2;
+      grid.scrollTo({ left: target, behavior: 'smooth' });
       updateButtons();
     }
     function nearestIndex(){
