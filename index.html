@@ -169,7 +169,7 @@
   /* hero */
   .hero{
     position:relative;overflow:hidden;width:100%;
-    aspect-ratio:1500/1052;min-height:560px;
+    aspect-ratio:1500/1052;min-height:560px;max-height:calc(100vh - 110px);
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding-block:48px;
     background:
@@ -206,7 +206,7 @@
   .hero-rating svg{width:15px;height:15px;color:var(--gold);flex:none;}
   .hero-rating:hover{color:var(--text);}
   @media (min-width:1100px){
-    .hero-center{display:flex;flex-direction:column;align-items:center;flex:1;min-height:0;justify-content:center;gap:36px;}
+    .hero-center{display:flex;flex-direction:column;align-items:center;flex:1;min-height:0;justify-content:center;gap:36px;transform:translateY(-2cm);position:relative;z-index:2;}
     .hero p.lead{margin-top:0;}
     .hero-actions{margin-top:0;}
   }
