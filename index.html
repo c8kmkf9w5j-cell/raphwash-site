@@ -205,6 +205,14 @@
   .hero-rating{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font-size:13.5px;font-weight:600;color:var(--text-muted);text-decoration:none;transition:color .15s;}
   .hero-rating svg{width:15px;height:15px;color:var(--gold);flex:none;}
   .hero-rating:hover{color:var(--text);}
+  @media (min-width:1100px){
+    .hero-center{display:flex;flex-direction:column;align-items:center;flex:1;min-height:0;justify-content:center;gap:36px;}
+    .hero p.lead{margin-top:0;}
+    .hero-actions{margin-top:0;}
+  }
+  @media (max-width:1099px){
+    .hero-center{display:contents;}
+  }
   @media (max-width:1099px){
     .hero-photo-bg{object-position:22% top;opacity:.5;height:68%;}
     .hero::before{background:radial-gradient(85% 80% at 50% 42%, rgba(10,11,12,.84), rgba(10,11,12,0) 80%);}
@@ -623,13 +631,15 @@
 </div>
 
 <section class="hero" id="hero">
-  <div class="wrap hero-top">
-    <h1 class="eyebrow"><i></i>Nettoyage intérieur automobile à domicile à Saint-Raphaël, Fréjus et Sainte-Maxime</h1>
-    <p class="hero-slogan">Plus qu'un lavage,<span class="grad">une attention</span></p>
+  <div class="hero-center">
+    <div class="wrap hero-top">
+      <h1 class="eyebrow"><i></i>Nettoyage intérieur automobile à domicile à Saint-Raphaël, Fréjus et Sainte-Maxime</h1>
+      <p class="hero-slogan">Plus qu'un lavage,<span class="grad">une attention</span></p>
+    </div>
+    <p class="wrap lead">RaphWash se d&eacute;place jusqu'&agrave; vous autour de Saint-Rapha&euml;l et nettoie si&egrave;ges, moquettes, cuir et plastiques avec un produit adapt&eacute; &agrave; chaque mati&egrave;re.</p>
   </div>
   <img class="hero-photo-bg" src="assets/hero/raphael-raphwash-1500.webp" srcset="assets/hero/raphael-raphwash-800.webp 800w, assets/hero/raphael-raphwash-1500.webp 1500w" sizes="100vw" width="1500" height="1052" alt="Raphaël, fondateur de RaphWash, devant sa Renault 5 jaune à Saint-Raphaël" fetchpriority="high">
   <div class="wrap hero-bottom">
-    <p class="lead">RaphWash se d&eacute;place jusqu'&agrave; vous autour de Saint-Rapha&euml;l et nettoie si&egrave;ges, moquettes, cuir et plastiques avec un produit adapt&eacute; &agrave; chaque mati&egrave;re.</p>
     <div class="hero-actions">
       <a href="#reservation" class="btn btn-grad btn-l">R&eacute;server un cr&eacute;neau <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
       <a href="#tarifs" class="btn btn-ghost btn-l">Voir les formules <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></a>
