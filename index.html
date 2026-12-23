@@ -168,15 +168,28 @@
 
   /* hero */
   .hero{
-    position:relative;padding-block:64px 72px;overflow:hidden;
+    position:relative;overflow:hidden;width:100%;
+    aspect-ratio:1500/1052;min-height:560px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding-block:48px;
     background:
       radial-gradient(400px 220px at 8% 15%, rgba(255,255,255,.05), transparent 70%),
       radial-gradient(420px 220px at 92% 10%, rgba(255,255,255,.05), transparent 70%),
       radial-gradient(480px 200px at 30% 75%, rgba(255,255,255,.04), transparent 70%),
       linear-gradient(180deg, #17191a 0%, #1d2022 45%, var(--bg) 100%);
   }
-  .hero .wrap{position:relative;}
-  .hero-grid{display:grid;gap:32px;align-items:center;margin-top:6px;}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(65% 65% at 50% 46%, rgba(10,11,12,.72), rgba(10,11,12,0) 75%);
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .hero .eyebrow{background:rgba(10,11,12,.72);border-color:rgba(242,242,238,.22);color:var(--text);}
+  .hero-photo-bg{
+    position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;
+    object-fit:cover;object-position:top center;opacity:.42;z-index:0;
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 14%, #000 78%, transparent 100%);
+    mask-image:linear-gradient(to bottom, transparent 0%, #000 14%, #000 78%, transparent 100%);
+  }
   .hero-slogan{
     font-family:var(--display);font-weight:500;
     font-size:clamp(44px,6.6vw,86px);line-height:1.04;letter-spacing:-.045em;
@@ -186,12 +199,16 @@
     display:block;
     color:var(--gold);
   }
-  .hero .wrap{text-align:center;}
+  .hero .wrap{text-align:center;max-width:740px;margin-inline:auto;}
   .hero p.lead{font-size:18px;margin-top:26px;max-width:48ch;margin-inline:auto;}
   .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:38px;align-items:center;}
   .hero-rating{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font-size:13.5px;font-weight:600;color:var(--text-muted);text-decoration:none;transition:color .15s;}
   .hero-rating svg{width:15px;height:15px;color:var(--gold);flex:none;}
   .hero-rating:hover{color:var(--text);}
+  @media (max-width:1099px){
+    .hero-photo-bg{object-position:22% top;opacity:.5;height:68%;}
+    .hero::before{background:radial-gradient(85% 80% at 50% 42%, rgba(10,11,12,.84), rgba(10,11,12,0) 80%);}
+  }
   @media (max-width:640px){
     .hero p.lead{font-size:17px;}
     .hero-actions{flex-direction:column;align-items:stretch;}
@@ -606,19 +623,18 @@
 </div>
 
 <section class="hero" id="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <h1 class="eyebrow"><i></i>Nettoyage intérieur automobile à domicile à Saint-Raphaël, Fréjus et Sainte-Maxime</h1>
-        <p class="hero-slogan">Plus qu'un lavage,<span class="grad">une attention</span></p>
-        <p class="lead">RaphWash se d&eacute;place jusqu'&agrave; vous autour de Saint-Rapha&euml;l et nettoie si&egrave;ges, moquettes, cuir et plastiques avec un produit adapt&eacute; &agrave; chaque mati&egrave;re.</p>
-        <div class="hero-actions">
-          <a href="#reservation" class="btn btn-grad btn-l">R&eacute;server un cr&eacute;neau <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
-          <a href="#tarifs" class="btn btn-ghost btn-l">Voir les formules <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></a>
-        </div>
-        <a href="https://maps.google.com/?cid=11468624083968811113" target="_blank" rel="noopener" class="hero-rating"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>5,0 sur Google · 22 avis</a>
-      </div>
+  <div class="wrap hero-top">
+    <h1 class="eyebrow"><i></i>Nettoyage intérieur automobile à domicile à Saint-Raphaël, Fréjus et Sainte-Maxime</h1>
+    <p class="hero-slogan">Plus qu'un lavage,<span class="grad">une attention</span></p>
+  </div>
+  <img class="hero-photo-bg" src="assets/hero/raphael-raphwash-1500.webp" srcset="assets/hero/raphael-raphwash-800.webp 800w, assets/hero/raphael-raphwash-1500.webp 1500w" sizes="100vw" width="1500" height="1052" alt="Raphaël, fondateur de RaphWash, devant sa Renault 5 jaune à Saint-Raphaël" fetchpriority="high">
+  <div class="wrap hero-bottom">
+    <p class="lead">RaphWash se d&eacute;place jusqu'&agrave; vous autour de Saint-Rapha&euml;l et nettoie si&egrave;ges, moquettes, cuir et plastiques avec un produit adapt&eacute; &agrave; chaque mati&egrave;re.</p>
+    <div class="hero-actions">
+      <a href="#reservation" class="btn btn-grad btn-l">R&eacute;server un cr&eacute;neau <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+      <a href="#tarifs" class="btn btn-ghost btn-l">Voir les formules <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></a>
     </div>
+    <a href="https://maps.google.com/?cid=11468624083968811113" target="_blank" rel="noopener" class="hero-rating"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>5,0 sur Google · 22 avis</a>
   </div>
 </section>
 
