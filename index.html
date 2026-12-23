@@ -189,6 +189,9 @@
   .hero .wrap{text-align:center;}
   .hero p.lead{font-size:18px;margin-top:26px;max-width:48ch;margin-inline:auto;}
   .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:38px;align-items:center;}
+  .hero-rating{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font-size:13.5px;font-weight:600;color:var(--text-muted);text-decoration:none;transition:color .15s;}
+  .hero-rating svg{width:15px;height:15px;color:var(--gold);flex:none;}
+  .hero-rating:hover{color:var(--text);}
   @media (max-width:640px){
     .hero p.lead{font-size:17px;}
     .hero-actions{flex-direction:column;align-items:stretch;}
@@ -365,6 +368,8 @@
 
   /* zone */
   .zone .wrap{text-align:center;}
+  #pro .wrap{text-align:center;}
+  #pro .btn{margin-top:4px;}
   .zone .head{max-width:620px;margin-inline:auto;}
   .zone-sub{margin-top:14px;font-size:16.5px;color:var(--text-muted);max-width:580px;margin-left:auto;margin-right:auto;}
   .zone-marquee{display:flex;overflow:hidden;margin:40px 0 16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
@@ -611,6 +616,7 @@
           <a href="#reservation" class="btn btn-grad btn-l">R&eacute;server un cr&eacute;neau <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
           <a href="#tarifs" class="btn btn-ghost btn-l">Voir les formules <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></a>
         </div>
+        <a href="https://maps.google.com/?cid=11468624083968811113" target="_blank" rel="noopener" class="hero-rating"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>5,0 sur Google · 22 avis</a>
       </div>
     </div>
   </div>
@@ -957,12 +963,12 @@
         <div class="club-savings">
           <div class="club-savings-row">
             <span>Passages par an</span>
-            <span class="club-savings-count" id="club-count">3</span>
+            <span class="club-savings-count" id="club-count">12</span>
           </div>
-          <input type="range" id="club-slider" min="3" max="12" step="1" value="3" aria-label="Nombre de passages par an">
+          <input type="range" id="club-slider" min="3" max="12" step="1" value="12" aria-label="Nombre de passages par an">
           <div class="club-savings-result">
             <span>&Eacute;conomie avec le Club</span>
-            <span class="club-savings-amount"><b id="club-amount">42</b> €</span>
+            <span class="club-savings-amount"><b id="club-amount">168</b> €</span>
           </div>
           <p class="club-savings-note">Par rapport &agrave; une Signature ponctuelle &agrave; 89&nbsp;€.</p>
         </div>
@@ -1017,6 +1023,17 @@
         <p>Le prix est connu avant de réserver, sans supplément à l'arrivée.</p></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="pro">
+  <div class="wrap" data-reveal>
+    <div class="head">
+      <p class="eyebrow"><i></i>Professionnels</p>
+      <h2>Professionnels : garages, concessions, taxis et flottes</h2>
+      <p>RaphWash nettoie l'intérieur de vos véhicules directement dans vos locaux, à Saint-Raphaël, Fréjus et aux alentours. Forfaits pour plusieurs véhicules, sur devis.</p>
+    </div>
+    <a href="#contact" class="btn btn-grad">Demander un devis</a>
   </div>
 </section>
 
